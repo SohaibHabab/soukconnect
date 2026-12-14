@@ -49,3 +49,16 @@ IA.md          journal d'utilisation de l'IA
 - [ ] TP6 · Tests et qualité
 - [ ] TP7 · Travail collaboratif
 - [ ] TP8 · API web et volet IA
+
+## Organisation du développement
+
+Le projet SoukConnect est développé et maintenu par Sohaib HABAB.
+
+Le développement suit une organisation basée sur Git :
+
+- Une branche main stable.
+- Une branche dédiée à chaque fonctionnalité.
+- Des commits clairs et structurés.
+- Des pull requests avant chaque fusion.
+- Des tests automatiques avec pytest.
+- Une vérification de la qualité du code avec Ruff.
