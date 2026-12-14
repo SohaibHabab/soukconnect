@@ -3,12 +3,13 @@
 Plateforme SaaS de vente en ligne pour les coopératives d'artisans marocains.
 Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA, Settat).
 
-## Binôme
 
-| Nom | Compte GitHub | Rôle au TP1 |
-|---|---|---|
-| Prénom NOM | @compte1 | pilote |
-| Prénom NOM | @compte2 | copilote |
+
+## Auteur du projet
+
+| Nom | Compte GitHub | Rôle |
+| --- | --- | --- |
+| Sohaib HABAB | [@SohaibHabab](https://github.com/SohaibHabab) | Owner et développeur |
 
 ## Installer le projet
 
