@@ -20,3 +20,87 @@ Ajout d'une dérogation locale N818 pour conserver le nom ErreurSoukConnect impo
 | 2026-12-17 | TP2 | ChatGPT | Proposer une implementation de Panier et des tests de robustesse | A preciser apres relecture | Immuabilite des lignes et validation avant modification | pytest et Ruff a verifier |
 | 2026-12-17 | TP2 | ChatGPT | Adapter la classe Commande et proposer des tests transactionnels | Architecture, cycle de vie et code adapté du support | Reservation centralisee, frais figes et validation des lignes | pytest et Ruff a verifier |
 | 2026-12-17 | TP2 | ChatGPT | Personnaliser le scenario de demonstration fourni dans le TP2 | Adaptation du script et tests supplementaires | Conservation du scenario officiel et ajout des indicateurs transactionnels | pytest et Ruff a verifier |
+
+## Audit d'une modélisation générée par l'IA — TP2
+
+**Date :** 17 décembre 2026  
+**Outil :** ChatGPT  
+**Classification :** Zone orange  
+**Objectif :** Analyser les qualités et les défauts d'une proposition de modélisation orientée objet.
+
+### Prompt utilisé
+
+> Modélise les produits et les paiements de SoukConnect en Python orienté objet.
+
+### Proposition obtenue
+
+L'assistant a proposé six classes :
+
+- Produit
+- Paiement (classe abstraite)
+- PaiementCarte
+- PaiementVirement
+- PaiementLivraison
+- ServicePaiement
+
+La proposition utilise l'encapsulation, l'héritage, l'abstraction et le polymorphisme.
+
+### Vérification des défauts demandés dans le TP2
+
+| Défaut recherché | Observation |
+|---|---|
+| Héritage excessif | Non détecté : la hiérarchie reste simple. |
+| Getters et setters systématiques | Non détectés dans les extraits disponibles. |
+| Classe gestionnaire fourre-tout | Non détectée. |
+| isinstance utilisé à la place du polymorphisme | Non détecté dans le service de paiement. |
+| Noms de classes ou de variables vagues | Non détectés dans les éléments visibles. |
+| Prix représentés par des float | Non détecté : Decimal est utilisé. |
+
+### Défauts et limites identifiés
+
+1. Absence de protection contre les doubles paiements.
+2. Absence de coordination transactionnelle entre la réservation du stock et le résultat du paiement.
+3. Résultat du paiement représenté par une chaîne de caractères.
+4. Absence de relation explicite entre le paiement et une commande identifiable.
+5. Validation insuffisante du format de la référence produit par rapport aux exigences SKU du TP2.
+6. ServicePaiement dont la responsabilité reste limitée à la délégation d'un appel.
+
+### Alternatives retenues pour SoukConnect
+
+Pour le TP2, les décisions suivantes sont privilégiées :
+
+- Conserver une architecture simple et adaptée au périmètre demandé.
+- Utiliser des exceptions métier explicites.
+- Protéger le stock et les quantités par des invariants.
+- Restaurer les réservations partielles en cas d'échec.
+- Figer les prix et les frais de livraison lors de la commande.
+- Contrôler le cycle de vie par une table de transitions.
+- Conserver un historique des changements de statut.
+- Reporter l'intégration des moyens de paiement réels.
+
+### Éléments intéressants pour les évolutions futures
+
+La classe abstraite Paiement et ses spécialisations constituent une piste intéressante pour introduire plusieurs moyens de paiement sans multiplier les conditions.
+
+Cette évolution n'est pas intégrée au TP2 afin de respecter son périmètre fonctionnel.
+
+### Décision
+
+La proposition générée est conservée comme support d'analyse architecturale et non comme implémentation du système de paiement.
+
+Les améliorations pertinentes sont identifiées, mais aucune nouvelle classe de paiement n'est introduite dans le TP2.
+
+### Vérification et limites
+
+- La proposition générée n'a pas été exécutée.
+- L'export contient des extraits Python incomplets.
+- L'assistant ayant généré la proposition disposait déjà d'un contexte relatif à SoukConnect.
+- ChatGPT a également assisté l'analyse de cette proposition.
+- La suite actuelle de SoukConnect contient 115 tests réussis, sans erreur Ruff.
+- Cette validation ne constitue pas une preuve de conformité à l'ensemble des tests officiels non récupérés.
+
+### Conclusion
+
+Une proposition générée par une IA peut illustrer correctement les principes de la programmation orientée objet tout en présentant des insuffisances métier.
+
+L'analyse critique, la vérification des invariants et les tests automatisés restent indispensables avant toute intégration.
