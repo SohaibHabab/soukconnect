@@ -15,3 +15,4 @@ Une entrée par usage en zone orange (et par usage notable en zone verte).
 Ajout d'une dérogation locale N818 pour conserver le nom ErreurSoukConnect imposé par le support du TP2.
 
 | 2026-12-17 | TP2 | ChatGPT | Adapter la classe Cooperative du support et proposer des tests unitaires | Structure, encapsulation et tests | Ajout de __str__ et de tests indépendants | pytest et Ruff à vérifier |
+| 2026-12-17 | TP2 | ChatGPT | Adapter le code Produit du support et proposer des tests de robustesse | Contrats publics, gestion du stock et validation | Validation des Decimal finis, contrôle après arrondi, fullmatch et affichage en DH | pytest et Ruff à vérifier |
