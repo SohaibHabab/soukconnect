@@ -6,3 +6,8 @@ Une entrée par usage en zone orange (et par usage notable en zone verte).
 | Date | TP | Outil | Prompt (résumé) | Gardé | Modifié ou rejeté, et pourquoi | Vérifié par |
 |---|---|---|---|---|---|---|
 | 2026-09-15 | TP1 | Assistant de l'établissement | « Explique la différence entre git add et git commit » | L'explication des zones | Rien : confirmée par le chapitre 2 de Pro Git | Lecture de la doc |
+
+| 2026-12-17 | TP2 | ChatGPT Architecte | Concevoir un modèle UML modulaire et robuste | Séparation en trois domaines, diagramme UML | Contrats renforcés après audit | Support TP2 et rendu Mermaid |
+| 2026-12-17 | TP2 | ChatGPT Auditeur | Auditer les cardinalités, SOLID et invariants métier | Encapsulation, réservation atomique, validation des montants | Annulation après paiement conservée et vidage du panier maintenu pour respecter le TP2 | Comparaison avec les consignes du professeur ; tests à venir |
+| 2026-12-17 | TP2 | ChatGPT | Formaliser les décisions architecturales sous forme d'ADR | Structure des ADR et comparaison des alternatives | À compléter après analyse personnelle | Support TP2 et rapport d'audit UML |
+| 2026-12-17 | TP2 | ChatGPT | Concevoir une stratégie de tests et une matrice de traçabilité | Scénarios de validation et cas limites | À compléter après relecture personnelle | Tests pytest à implémenter et à exécuter |
