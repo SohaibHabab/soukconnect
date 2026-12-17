@@ -7,7 +7,7 @@ from soukconnect.commande import Commande
 from soukconnect.cooperative import Cooperative
 from soukconnect.outils import formater_prix
 from soukconnect.panier import Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 
 def main() -> None:
@@ -19,7 +19,7 @@ def main() -> None:
     # 1. Catalogue de la cooperative
     mogador = Cooperative("Coopérative Argan Mogador", "Essaouira")
 
-    huile = Produit(
+    huile = ProduitEnStock(
         "ARG-250",
         "Huile d'argan 250 ml",
         Decimal("149.90"),
@@ -27,7 +27,7 @@ def main() -> None:
         mogador,
     )
 
-    amlou = Produit(
+    amlou = ProduitEnStock(
         "ARG-310",
         "Amlou aux amandes 300 g",
         Decimal("89.00"),

@@ -104,3 +104,13 @@ Les améliorations pertinentes sont identifiées, mais aucune nouvelle classe de
 Une proposition générée par une IA peut illustrer correctement les principes de la programmation orientée objet tout en présentant des insuffisances métier.
 
 L'analyse critique, la vérification des invariants et les tests automatisés restent indispensables avant toute intégration.
+
+## 2026-12-17 — TP3, étape 2 — Codex
+
+**Mission** — Assistance au refactoring fourni par le support TP3.
+
+- Conservation de la hiérarchie locale avec Produit abstrait et ProduitEnStock concret. Ajout du saut de ligne final dans produit.py.
+- Migration de 25 constructions dans la démonstration et six fichiers de tests. Les fabriques de produits stockés indiquent le type concret. Panier et Commande conservent le contrat Produit. Aucune assertion modifiée.
+- Cooperative.valeur_stock() additionne les résultats de chaque article à partir de Decimal("0"). Délégation vérifiée séparément en mémoire.
+- Avant migration, 41 tests réussis, 62 échecs et 53 erreurs. Après migration, 156 tests réussis sur 156. Ruff ne signale aucune erreur et valide le format des 29 fichiers. Démonstration réussie avec un total de 423,80 DH.
+- Relecture humaine à effectuer sur le diff, les annotations et la conformité au support avant validation.

@@ -8,7 +8,7 @@ import pytest
 from soukconnect.client import Client
 from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
 from soukconnect.panier import LignePanier, Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 
 @pytest.fixture
@@ -18,7 +18,7 @@ def panier():
 
 @pytest.fixture
 def produit():
-    return Produit("CER-01", "Vase artisanal", Decimal("180"), 10)
+    return ProduitEnStock("CER-01", "Vase artisanal", Decimal("180"), 10)
 
 
 def test_panier_initial_vide(panier):
@@ -146,7 +146,7 @@ def test_prix_dynamique_avant_commande(panier, produit):
 
 
 def test_plusieurs_produits(panier, produit):
-    tapis = Produit("TAP-01", "Tapis", Decimal("1250"), 5)
+    tapis = ProduitEnStock("TAP-01", "Tapis", Decimal("1250"), 5)
 
     panier.ajouter(produit, 2)
     panier.ajouter(tapis)

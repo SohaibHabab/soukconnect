@@ -18,7 +18,7 @@ from soukconnect.exceptions import (
     TransitionInterdite,
 )
 from soukconnect.panier import Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 
 @pytest.fixture
@@ -28,7 +28,7 @@ def client():
 
 @pytest.fixture
 def produit():
-    return Produit("CER-01", "Vase artisanal", Decimal("180"), 10)
+    return ProduitEnStock("CER-01", "Vase artisanal", Decimal("180"), 10)
 
 
 @pytest.fixture
@@ -62,7 +62,7 @@ def test_creation_commande(panier, produit, client):
 
 
 def test_restauration_stock_si_echec(client, produit):
-    tapis = Produit("TAP-01", "Tapis", Decimal("250"), 5)
+    tapis = ProduitEnStock("TAP-01", "Tapis", Decimal("250"), 5)
 
     panier = Panier(client)
     panier.ajouter(produit, 2)
@@ -97,7 +97,7 @@ def test_prix_fige(commande, produit):
     ],
 )
 def test_seuil_livraison(client, prix, livraison):
-    produit = Produit("TAP-01", "Tapis", Decimal(prix), 1)
+    produit = ProduitEnStock("TAP-01", "Tapis", Decimal(prix), 1)
 
     panier = Panier(client)
     panier.ajouter(produit)

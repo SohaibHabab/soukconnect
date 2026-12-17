@@ -6,12 +6,12 @@ import pytest
 
 from soukconnect.cooperative import Cooperative
 from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 
 @pytest.fixture
 def produit():
-    return Produit("TAP-01", "Tapis artisanal", Decimal("1250.00"), 10)
+    return ProduitEnStock("TAP-01", "Tapis artisanal", Decimal("1250.00"), 10)
 
 
 def test_creation_produit(produit):
@@ -27,7 +27,7 @@ def test_creation_produit(produit):
 )
 def test_sku_invalide(sku):
     with pytest.raises(ValueError):
-        Produit(sku, "Tapis", Decimal("150"))
+        ProduitEnStock(sku, "Tapis", Decimal("150"))
 
 
 @pytest.mark.parametrize(
@@ -43,16 +43,16 @@ def test_sku_invalide(sku):
 )
 def test_prix_invalide(prix):
     with pytest.raises(ValueError):
-        Produit("TAP-01", "Tapis", prix)
+        ProduitEnStock("TAP-01", "Tapis", prix)
 
 
 def test_float_refuse():
     with pytest.raises(TypeError):
-        Produit("TAP-01", "Tapis", 150.50)
+        ProduitEnStock("TAP-01", "Tapis", 150.50)
 
 
 def test_arrondi_monetaire():
-    produit = Produit("CER-01", "Vase", Decimal("149.995"))
+    produit = ProduitEnStock("CER-01", "Vase", Decimal("149.995"))
     assert produit.prix == Decimal("150.00")
 
 
@@ -68,7 +68,7 @@ def test_modification_prix_invalide(produit):
 @pytest.mark.parametrize("stock", [-1, True, 2.5])
 def test_stock_initial_invalide(stock):
     with pytest.raises(ValueError):
-        Produit("TAP-01", "Tapis", Decimal("150"), stock)
+        ProduitEnStock("TAP-01", "Tapis", Decimal("150"), stock)
 
 
 @pytest.mark.parametrize("quantite", [0, -1, True, 1.5, "2"])
@@ -110,7 +110,7 @@ def test_stock_en_lecture_seule(produit):
 
 
 def test_identite_produit(produit):
-    autre = Produit("TAP-01", "Autre nom", Decimal("300"), 5)
+    autre = ProduitEnStock("TAP-01", "Autre nom", Decimal("300"), 5)
 
     assert produit == autre
     assert hash(produit) == hash(autre)
@@ -118,7 +118,7 @@ def test_identite_produit(produit):
 
 def test_publication_cooperative():
     cooperative = Cooperative("Atlas Artisan", "Marrakech")
-    produit = Produit("TAP-01", "Tapis", Decimal("250"), 10, cooperative)
+    produit = ProduitEnStock("TAP-01", "Tapis", Decimal("250"), 10, cooperative)
 
     cooperative.publier(produit)
 
@@ -129,7 +129,7 @@ def test_publication_cooperative():
 def test_publication_autre_cooperative_refusee():
     atlas = Cooperative("Atlas Artisan", "Marrakech")
     rif = Cooperative("Rif Artisan", "Chefchaouen")
-    produit = Produit("TAP-01", "Tapis", Decimal("250"), 10, atlas)
+    produit = ProduitEnStock("TAP-01", "Tapis", Decimal("250"), 10, atlas)
 
     with pytest.raises(ValueError):
         rif.publier(produit)
@@ -139,7 +139,7 @@ def test_publication_autre_cooperative_refusee():
 
 def test_publication_doublon_refusee():
     cooperative = Cooperative("Atlas Artisan", "Marrakech")
-    produit = Produit("TAP-01", "Tapis", Decimal("250"), 10, cooperative)
+    produit = ProduitEnStock("TAP-01", "Tapis", Decimal("250"), 10, cooperative)
 
     cooperative.publier(produit)
 
