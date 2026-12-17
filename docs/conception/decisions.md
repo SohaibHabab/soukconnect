@@ -1,0 +1,166 @@
+# SoukConnect — Architecture Decision Records
+
+> Version 0.2 · TP2 — Architecture & Engineering
+
+## Objectif
+
+Ce registre documente les décisions architecturales de SoukConnect, leurs motivations, les alternatives étudiées et leurs conséquences.
+
+Les décisions sont révisables à mesure que le projet évolue.
+
+## ADR-001 — Architecture monolithique modulaire
+
+**Statut :** retenue pour le TP2.
+
+**Contexte :** SoukConnect doit évoluer progressivement vers une plateforme SaaS complète, maintenue par un développeur unique.
+
+**Alternatives :**
+- Monolithe non structuré.
+- Microservices.
+- Monolithe modulaire.
+
+**Décision :** organiser le domaine métier en trois domaines logiques : Catalogue, Expérience client et Transactions.
+
+**Justification :** réduire la complexité technique tout en séparant les responsabilités.
+
+**Conséquences :** développement et tests simplifiés, sans infrastructure distribuée. Les modules Python conservent les chemins attendus par le support pédagogique.
+
+## ADR-002 — Decimal pour les montants
+
+**Statut :** retenue.
+
+**Contexte :** les calculs financiers nécessitent une représentation décimale fiable.
+
+**Alternatives :**
+- float.
+- Entiers représentant les centimes.
+- Decimal.
+- Objet valeur Montant.
+
+**Décision :** utiliser Decimal avec ROUND_HALF_UP et un arrondi au centime.
+
+**Justification :** éviter les approximations binaires de float et respecter les contrats du TP2.
+
+**Conséquences :** validation explicite des montants, refus des valeurs non finies et des prix nuls après arrondi. Un objet valeur Montant pourra être étudié ultérieurement.
+
+## ADR-003 — Encapsulation des invariants métier
+
+**Statut :** retenue.
+
+**Contexte :** les modifications directes des attributs peuvent produire des états métier invalides.
+
+**Décision :** utiliser des attributs internes, des propriétés contrôlées et des méthodes métier.
+
+Les collections sont exposées en lecture seule. Les lignes du panier sont protégées contre les modifications externes non contrôlées.
+
+**Justification :** centraliser les validations et empêcher les contournements accidentels des règles métier.
+
+**Conséquences :** davantage de contrôles explicites, mais un comportement plus prévisible et testable.
+
+## ADR-004 — Réservation transactionnelle du stock
+
+**Statut :** retenue.
+
+**Contexte :** une commande peut contenir plusieurs produits dont les stocks évoluent indépendamment.
+
+**Alternatives :**
+- Réserver dès l'ajout au panier.
+- Réserver sans restauration en cas d'échec.
+- Réserver à la création de la commande avec restauration.
+
+**Décision :** le panier vérifie la disponibilité. La commande effectue les réservations selon le principe tout ou rien.
+
+**Justification :** éviter les réservations inutiles et les modifications partielles du stock.
+
+**Conséquences :** toute réservation déjà effectuée doit être restaurée si la création échoue. Cette garantie concerne le modèle en mémoire sans concurrence.
+
+## ADR-005 — Conservation des montants historiques
+
+**Statut :** retenue.
+
+**Contexte :** les prix du catalogue et les tarifs de livraison peuvent évoluer après une commande.
+
+**Décision :** figer le prix unitaire, la quantité et les frais de livraison au moment de la création de la commande.
+
+**Justification :** garantir la stabilité du montant facturé.
+
+**Conséquences :** les calculs utilisent les valeurs enregistrées. La référence au produit reste nécessaire pour la restitution du stock, sans garantir son immuabilité profonde.
+
+## ADR-006 — Machine à états par table de transitions
+
+**Statut :** retenue.
+
+**Alternatives :**
+- Conditions dispersées dans les méthodes.
+- State Pattern.
+- Table de transitions.
+
+**Décision :** centraliser les transitions autorisées dans TRANSITIONS.
+
+**Justification :** rendre les règles du cycle de vie explicites, lisibles et testables sans multiplier les classes.
+
+**Conséquences :** les actions interdites déclenchent TransitionInterdite. L'historique est modifié uniquement lors des transitions autorisées.
+
+## ADR-007 — Identité métier stable
+
+**Statut :** retenue avec une limite connue.
+
+**Décision :**
+- Produit : identité fondée sur le SKU.
+- Client : identité fondée sur l'adresse électronique normalisée.
+- Commande : numéro unique dans le processus courant.
+
+**Justification :** conserver des identifiants simples et compatibles avec le TP2.
+
+**Limite :** l'unicité globale des SKU et la persistance des numéros nécessiteront un catalogue centralisé ou une base de données.
+
+## ADR-008 — Stratégie de développement incrémental
+
+**Statut :** retenue.
+
+**Décision :** développer les fonctionnalités progressivement, sur des branches dédiées, avec des tests automatisés et des commits conventionnels.
+
+Chaque TP se termine par une pull request et une étiquette de livraison.
+
+**Justification :** faciliter la maintenance, la traçabilité et la validation pédagogique.
+
+## ADR-009 — Utilisation responsable de l'intelligence artificielle
+
+**Statut :** retenue.
+
+**Décision :** utiliser les assistants IA pour les explications, la conception autorisée, les propositions de tests et les revues techniques, conformément à la charte du module M114.
+
+Les usages en zone orange et les usages notables en zone verte sont documentés dans IA.md.
+
+**Justification :** conserver la maîtrise humaine des décisions et du code.
+
+**Conséquences :** aucune recommandation IA n'est acceptée automatiquement. Aucun code non compris ne doit être commité.
+
+## ADR-010 — Refus de la surarchitecture
+
+**Statut :** retenue.
+
+**Décision :** ne pas introduire prématurément les microservices, CQRS, Event Sourcing, les repositories ou des abstractions sans besoin concret.
+
+**Justification :** une architecture professionnelle doit répondre aux besoins réels, et non accumuler des design patterns.
+
+**Conséquences :** les évolutions techniques sont introduites lorsque les exigences métier les justifient.
+
+## Synthèse de l'audit architectural
+
+| Recommandation | Décision |
+|---|---|
+| Renforcer l'encapsulation | Acceptée |
+| Restaurer les réservations partielles | Acceptée |
+| Figer les frais de livraison | Acceptée |
+| Interdire l'annulation après paiement | Rejetée : incompatible avec le contrat du TP2 |
+| Vider le panier séparément | Rejetée : incompatible avec le contrat du TP2 |
+| Introduire un historique horodaté | Reportée |
+| Expirer automatiquement les commandes impayées | Reportée |
+| Introduire des patterns supplémentaires | Reportée jusqu'à l'apparition d'un besoin concret |
+
+## Validation
+
+Les décisions seront confrontées aux tests automatisés et aux exigences des prochains TP.
+
+Ce registre décrit les choix de conception. Il ne constitue pas une preuve que leur implémentation est déjà validée.
