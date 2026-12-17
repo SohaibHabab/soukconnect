@@ -132,3 +132,16 @@ L'analyse critique, la vérification des invariants et les tests automatisés re
 - Pytest : 156 anciens tests réussis. Sur 166 tests, passage de 159 réussites et 7 échecs à 161 réussites et 5 échecs. Ruff ne signale aucune erreur et confirme le format des 30 fichiers.
 - M06 : la méthode de délai de Commande manque pour les trois cas de substitution et le délai maximal. Une commande numérique de 150 DH supporte encore 35 DH de frais. Aucun test masqué.
 - Codex prépare le diff des trois fichiers pour audit indépendant. La compréhension, la relecture et la validation finale restent à la charge de l’étudiant avant commit.
+
+## 2026-12-17 — TP3, M04 — Moyens de paiement
+
+- L’étudiant rapporte une autorisation exceptionnelle du professeur pour l’assistance intégrale par IA. Selon lui, ChatGPT a audité le diff M03 avant clôture. Codex a vérifié puis commité M03 (7742b83) et écrit l’intégralité de M04.
+- Codex a ajouté PaiementRefuse, les reçus immuables, le contrat abstrait, la passerelle injectable et les simulations carte, virement, livraison et mobile. Montants Decimal finis strictement positifs, Luhn ASCII, téléphone marocain et plafonds contrôlés.
+- Les 16 cas officiels intégrés donnent 10 réussites autonomes et 6 échecs sur la signature de Commande.payer. Bilan M04 de 171 réussites sur 182. Les 5 échecs antérieurs de livraison et les 6 échecs de paiement restent à traiter en M06, avec la gestion des reçus.
+- Contrôles en mémoire réussis sur les montants, les plafonds, les refus sans opération, les références, le reçu figé, la passerelle alternative, le masquage et les téléphones. Jetons fictifs à quatre chiffres et compteurs en mémoire uniquement, sans service bancaire ni garantie de sécurité réelle.
+
+## 2026-12-17 — TP3, M05 — Politiques de remise
+
+- Même autorisation exceptionnelle rapportée par l’étudiant. ChatGPT a participé à la revue préalable de M03 selon l’étudiant. Codex a implémenté le protocole et les trois stratégies, intégré les quatre cas officiels et contrôlé les résultats.
+- Aucun choix automatique de remise. Vérifications en mémoire réussies pour les taux de 0 %, 10 % et 15 %, le zéro, les Decimal, l’arrondi HALF_UP, la conservation du montant initial et une stratégie indépendante sans héritage.
+- Les trois tests autonomes passent. Commande.depuis_panier ne reçoit pas encore remise. Bilan de 174 réussites sur 186, avec 12 échecs d’intégration M06 (5 livraison, 6 paiement, 1 remise). Ruff sans erreur, 34 fichiers conformes. Codex a vérifié l’équivalence syntaxique des tests M04 et M05 avec le support et prépare le diff pour audit avant commit.
