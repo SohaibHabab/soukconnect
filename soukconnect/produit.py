@@ -184,3 +184,65 @@ class ProduitEnStock(Produit):
             f"ProduitEnStock(sku={self.sku!r}, nom={self.nom!r}, "
             f"prix=Decimal('{self.prix}'), stock={self._stock})"
         )
+
+
+class ProduitSurMesure(Produit):
+    """Produit fabriqué à la demande, sans stock physique."""
+
+    def __init__(
+        self,
+        sku: str,
+        nom: str,
+        prix: Decimal,
+        delai_fabrication_jours: int,
+        poids_kg: Decimal,
+        cooperative: Cooperative | None = None,
+    ) -> None:
+        """Initialise les données communes et les caractéristiques de fabrication."""
+        super().__init__(sku, nom, prix, cooperative)
+        if (
+            isinstance(delai_fabrication_jours, bool)
+            or not isinstance(delai_fabrication_jours, int)
+            or delai_fabrication_jours < 1
+        ):
+            raise ValueError("Le délai de fabrication doit être un entier strictement positif")
+
+        if not isinstance(poids_kg, Decimal):
+            raise TypeError("Le poids doit être un Decimal")
+        if not poids_kg.is_finite() or poids_kg <= 0:
+            raise ValueError("Le poids physique doit être fini et positif")
+
+        self._delai_fabrication_jours = delai_fabrication_jours
+        self._poids_kg = poids_kg
+
+    @property
+    def poids_kg(self) -> Decimal:
+        """Poids physique en kilogrammes, en lecture seule."""
+        return self._poids_kg
+
+    def delai_livraison_jours(self) -> int:
+        """Délai total de fabrication et d’expédition."""
+        return self._delai_fabrication_jours + DELAI_EXPEDITION_JOURS
+
+
+class ProduitNumerique(Produit):
+    """Produit dématérialisé, sans stock physique."""
+
+    def __init__(
+        self,
+        sku: str,
+        nom: str,
+        prix: Decimal,
+        cooperative: Cooperative | None = None,
+    ) -> None:
+        """Initialise les données communes du produit numérique."""
+        super().__init__(sku, nom, prix, cooperative)
+
+    @property
+    def poids_kg(self) -> Decimal:
+        """Poids en kilogrammes, en lecture seule."""
+        return Decimal("0")
+
+    def delai_livraison_jours(self) -> int:
+        """Délai de mise à disposition du produit numérique."""
+        return 0

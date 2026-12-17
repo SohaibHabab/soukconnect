@@ -114,3 +114,21 @@ L'analyse critique, la vérification des invariants et les tests automatisés re
 - Cooperative.valeur_stock() additionne les résultats de chaque article à partir de Decimal("0"). Délégation vérifiée séparément en mémoire.
 - Avant migration, 41 tests réussis, 62 échecs et 53 erreurs. Après migration, 156 tests réussis sur 156. Ruff ne signale aucune erreur et valide le format des 29 fichiers. Démonstration réussie avec un total de 423,80 DH.
 - Relecture humaine à effectuer sur le diff, les annotations et la conformité au support avant validation.
+
+## 2026-12-17 — TP3, M03 — Codex
+
+- Historique rappelé par l’étudiant : validation des 52 tests officiels TP2 lors du commit 6334bcd et assistance initiale de ChatGPT pour adapter produit.py en M02.
+- Codex a préparé les squelettes de ProduitSurMesure et ProduitNumerique avec les signatures, les appels à super() et les TODO. Les opérations de disponibilité, de réservation, de libération et de valorisation restent héritées.
+- Intégration des 10 cas officiels TP3 dans tests/test_hierarchie.py. Seule la mise en forme a changé, équivalence syntaxique vérifiée.
+- Vérifications : 156 anciens tests réussis. Suite complète : 166 cas, 159 réussites et 7 échecs (2 liés aux TODO et 5 aux fonctionnalités de Commande prévues en M06). Ruff check sans erreur et 30 fichiers conformes au format.
+- Travail personnel restant : valider et mémoriser le délai et le poids du sur-mesure, compléter les propriétés de poids et les délais des deux classes, relire les contrats et les tests de substitution, puis relancer la suite.
+
+## 2026-12-17 — TP3, M03-B — Implémentation de la hiérarchie Produit
+
+- Selon l’étudiant, le professeur a exceptionnellement autorisé l’utilisation intégrale de l’IA, exercices « À vous » compris, compte tenu du délai de livraison.
+- D’après l’étudiant, ChatGPT a aidé à analyser le support, à choisir les solutions techniques et à préparer le prompt. Codex a écrit le code des six TODO et effectué les vérifications.
+- ProduitSurMesure valide et conserve un délai entier positif hors booléens et un poids Decimal fini strictement positif. Son poids est en lecture seule et son délai inclut l’expédition. ProduitNumerique a un poids Decimal nul et un délai nul. Les deux classes héritent des opérations sans stock.
+- Contrôles en mémoire réussis sur six délais et huit poids invalides, les délais et poids valides, la lecture seule, les quantités, la disponibilité, la réservation et la libération sans mutation, le panier mixte et la valorisation des trois types dans une coopérative.
+- Pytest : 156 anciens tests réussis. Sur 166 tests, passage de 159 réussites et 7 échecs à 161 réussites et 5 échecs. Ruff ne signale aucune erreur et confirme le format des 30 fichiers.
+- M06 : la méthode de délai de Commande manque pour les trois cas de substitution et le délai maximal. Une commande numérique de 150 DH supporte encore 35 DH de frais. Aucun test masqué.
+- Codex prépare le diff des trois fichiers pour audit indépendant. La compréhension, la relecture et la validation finale restent à la charge de l’étudiant avant commit.
