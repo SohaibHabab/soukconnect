@@ -13,3 +13,5 @@ Une entrée par usage en zone orange (et par usage notable en zone verte).
 | 2026-12-17 | TP2 | ChatGPT | Concevoir une stratégie de tests et une matrice de traçabilité | Scénarios de validation et cas limites | À compléter après relecture personnelle | Tests pytest à implémenter et à exécuter |
 
 Ajout d'une dérogation locale N818 pour conserver le nom ErreurSoukConnect imposé par le support du TP2.
+
+| 2026-12-17 | TP2 | ChatGPT | Adapter la classe Cooperative du support et proposer des tests unitaires | Structure, encapsulation et tests | Ajout de __str__ et de tests indépendants | pytest et Ruff à vérifier |
