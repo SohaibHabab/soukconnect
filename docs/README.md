@@ -9,6 +9,11 @@
 5. [Décisions architecturales](conception/decisions.md)
 6. [Stratégie, traçabilité et résultats des tests](conception/strategie_tests.md)
 
+## TP4
+
+- [Structures linéaires, historique et indexation](conception/structures_lineaires.md)
+- [Prédictions, mesures et analyse des résultats](mesures/predictions_tp4.md)
+
 ## Documents prévus pour les prochains TP
 
 - `mesures/` : rapports de mesures de performance (TP5)

@@ -1,6 +1,6 @@
 # SoukConnect — Stratégie de tests
 
-> TP3 · Validation technique · 18 décembre 2026
+> TP3 et TP4 · Validation technique · 18 décembre 2026
 
 ## 1. Objectif
 
@@ -154,6 +154,21 @@ Les noms abrégés désignent les suites officielles et leurs compléments de ro
 | RM-PAY-001 à 004 | Types, bornes, Luhn, mobile, références, refus sans opération et encaissement différé | Paiement |
 | RM-PAY-005 à 007 | Seconde tentative après refus, aucun débit après annulation, reçu conservé | Paiement et commande TP3 |
 
+### TP4 — Structures linéaires
+
+Les 16 cas officiels de `tests/test_structures_lineaires.py` sont conservés. Les 22 cas de `tests/test_structures_lineaires_robustesse.py` les complètent sans seuil de temps. Les [mesures](../mesures/predictions_tp4.md) se reproduisent séparément.
+
+| Contrats | Vérifications complémentaires |
+|---|---|
+| Pile et FileChainee | Sommet et tête sans retrait, erreurs à vide et réutilisation |
+| RM-FILE-001 et 002 | File vide, admission avec encaissement différé, statut annulé refusé |
+| RM-HIS-001 à 003 | Produit absent, identité réelle, échecs puis reprises, invalidation du futur, trois annulations et rétablissements avec des instances distinctes |
+| RM-HIS-004 et 005 | Refus de A, B, A au troisième appel, rétablissement après refus, conservation des index après trois types d’échec, réutilisation après effacement et instances égales non hachables |
+| RM-PRD-010, RM-CAT-001 et 002, RM-COOP-003 et 005 | Doublon, copie, homonymes, catalogue mixte, nettoyage des index, ordre et valorisation |
+| Outils de mesure | Frontière 9 999 / 10 000, format et unicité jusqu’à 100 000 références, accès au petit catalogue |
+
+Le [contrôle d’identité](structures_lineaires.md) a été ajouté en M05. Les sept nouveaux cas vérifient les effets sur le panier et les transferts. Trois scénarios vérifient aussi les ensembles privés après une erreur pour détecter un identifiant présent dans les deux piles.
+
 ## 6. Non-régression
 
 Les quatre tests du TP1 doivent continuer à passer pendant toute l'évolution de SoukConnect.
@@ -193,8 +208,17 @@ La couverture de code, SonarQube, les tests de sécurité, les tests de performa
 | M04 | 171 | 11 |
 | M05 | 174 | 12 |
 | M06 | 186 | 0 |
-| M07 | 256 | 0 |
+| TP3, M07 | 256 | 0 |
+| TP4, M01 à M03 | 272 | 0 |
+| TP4, M04 | 287 | 0 |
+| TP4, M05 | 294 | 0 |
 
 La répartition pédagogique fournie attribue 82 cas au support (52 TP2 et 30 TP3) et 104 aux compléments historiques. Git permet d’identifier 41 cas dans les trois fichiers ajoutés par `6334bcd` (19 produit, 10 panier, 12 commande). L’attribution des 11 autres cas TP2 ne peut pas être établie par ce seul commit.
 
-Pytest confirme indépendamment 186 cas antérieurs et 70 nouveaux. Les 256 cas collectés réussissent sous Windows avec Python 3.13.15. Ruff confirme le format des 38 fichiers examinés, dont 29 fichiers Python. Aucun service externe n’est nécessaire.
+Au TP3, Pytest confirme indépendamment 186 cas antérieurs et 70 nouveaux. Les 256 cas collectés réussissent sous Windows avec Python 3.13.15. Ruff confirme le format des 38 fichiers examinés, dont 29 fichiers Python. Aucun service externe n’est nécessaire.
+
+
+Au TP4, la validation M04 du 18 décembre 2026 confirme les 272 cas antérieurs et les 15 nouveaux cas, soit 287 réussites sur 287. Ruff ne signale aucune erreur et 49 fichiers sont conformes au format. La démonstration conserve le total de 423,80 DH.
+
+
+M05 ajoute sept cas aux 287 précédents. Les 294 tests réussissent, dont 16 cas officiels TP4 et 22 cas de robustesse TP4.

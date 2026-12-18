@@ -1,6 +1,6 @@
 # SoukConnect — Architecture Decision Records
 
-> TP2 et TP3 · Historique des décisions
+> TP2 à TP4 · Historique des décisions
 
 ## Objectif
 
@@ -244,3 +244,46 @@ Ce registre décrit les choix de conception. Il ne constitue pas une preuve que 
 **Justification :** Une transition interdite ne doit produire aucun débit.
 
 **Conséquences :** Un refus conserve les réservations pour une nouvelle tentative. La protection séquentielle ne garantit ni concurrence sûre ni idempotence distribuée.
+
+
+## ADR-016 — Préparation FIFO
+
+**Statut :** retenue pour le TP4.
+
+**Contexte :** Les commandes acceptées sont préparées dans leur ordre d’arrivée.
+
+**Alternatives :** Liste avec retrait en tête ou deque.
+
+**Décision :** Utiliser deque pour FileCommandes et conserver FileChainee à des fins pédagogiques.
+
+**Justification :** Le retrait en tête évite le décalage des éléments.
+
+**Conséquences :** La recherche de position reste linéaire. Le statut est contrôlé à l’admission.
+
+## ADR-017 — Actions du panier et deux piles
+
+**Statut :** retenue pour le TP4.
+
+**Contexte :** Une modification peut être annulée puis rétablie sous réserve du stock disponible.
+
+**Alternatives :** Copier tout le panier ou enregistrer des actions réversibles.
+
+**Décision :** Associer à chaque pile un ensemble des identifiants des actions. Refuser une instance déjà inscrite dans l’une des piles avant son exécution. Transférer l’action et son identifiant ensemble après succès.
+
+**Justification :** Une seconde inscription de la même instance écrasait les données d’annulation. Comparer les identifiants accepte les objets non hachables et distingue deux instances de même valeur.
+
+**Conséquences :** Le contrôle coûte O(1) en moyenne et les ensembles occupent O(h) pour h entrées. Supprimer r rétablissements coûte O(r) et libère leurs identifiants. Une action reste disponible après une erreur. Chaque historique est indépendant et ne contrôle ni les modifications externes ni le partage entre historiques.
+
+## ADR-018 — Index du catalogue et des publications
+
+**Statut :** retenue pour le TP4.
+
+**Contexte :** Les lectures par SKU et le contrôle des doublons sont fréquents.
+
+**Alternatives :** Parcourir les produits ou conserver des index en mémoire.
+
+**Décision :** Combiner dictionnaire par SKU, listes par nom de coopérative et ensemble local de SKU publiés.
+
+**Justification :** Les accès directs préservent l’ordre de publication sans parcourir tout le catalogue.
+
+**Conséquences :** Les index utilisent de la mémoire supplémentaire. Les homonymes sont regroupés et les retraits doivent synchroniser les index.

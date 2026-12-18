@@ -77,6 +77,8 @@ class ChangerQuantite:
 class Historique:
     """Déplace les actions entre les deux piles uniquement après succès.
 
+    Chaque instance d'action ne peut figurer qu'une fois dans cet historique.
+    Les piles conservent les objets en vie tant que leur identité est indexée.
     Une action personnalisée doit elle-même restaurer le panier si elle
     échoue après une modification partielle.
     """
@@ -84,19 +86,30 @@ class Historique:
     def __init__(self) -> None:
         self._annulables: Pile[Action] = Pile()
         self._retablissables: Pile[Action] = Pile()
+        self._ids_annulables: set[int] = set()
+        self._ids_retablissables: set[int] = set()
 
     def executer(self, action: Action) -> None:
-        action.executer()  # si l'action échoue, rien n'est empilé
+        identifiant = id(action)
+        if identifiant in self._ids_annulables or identifiant in self._ids_retablissables:
+            raise ValueError("Cette instance d'action est déjà enregistrée dans cet historique")
+
+        action.executer()
         self._annulables.empiler(action)
-        self._retablissables.vider()  # une nouvelle action efface le « futur »
+        self._ids_annulables.add(identifiant)
+        self._retablissables.vider()
+        self._ids_retablissables.clear()
 
     def annuler(self) -> str | None:
         if self._annulables.est_vide():
             return None
         action = self._annulables.sommet()
         action.annuler()
+        identifiant = id(action)
         self._annulables.depiler()
+        self._ids_annulables.remove(identifiant)
         self._retablissables.empiler(action)
+        self._ids_retablissables.add(identifiant)
         return action.description
 
     def retablir(self) -> str | None:
@@ -104,8 +117,11 @@ class Historique:
             return None
         action = self._retablissables.sommet()
         action.executer()
+        identifiant = id(action)
         self._retablissables.depiler()
+        self._ids_retablissables.remove(identifiant)
         self._annulables.empiler(action)
+        self._ids_annulables.add(identifiant)
         return action.description
 
     def peut_annuler(self) -> bool:
