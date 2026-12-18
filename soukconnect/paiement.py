@@ -41,6 +41,7 @@ class PasserelleSimulee:
     """Historique local des débits acceptés par cette instance."""
 
     def __init__(self, plafond: Decimal = Decimal("20000")) -> None:
+        MoyenPaiement._verifier_montant(plafond)
         self.plafond = plafond
         self._references = count(1)
         self.operations: list[tuple[str, Decimal]] = []

@@ -1,6 +1,6 @@
 # SoukConnect — Architecture Decision Records
 
-> Version 0.2 · TP2 — Architecture & Engineering
+> TP2 et TP3 · Historique des décisions
 
 ## Objectif
 
@@ -146,7 +146,7 @@ Les usages en zone orange et les usages notables en zone verte sont documentés 
 
 **Conséquences :** les évolutions techniques sont introduites lorsque les exigences métier les justifient.
 
-## Synthèse de l'audit architectural
+## Synthèse de l'audit architectural du TP2
 
 | Recommandation | Décision |
 |---|---|
@@ -164,3 +164,83 @@ Les usages en zone orange et les usages notables en zone verte sont documentés 
 Les décisions seront confrontées aux tests automatisés et aux exigences des prochains TP.
 
 Ce registre décrit les choix de conception. Il ne constitue pas une preuve que leur implémentation est déjà validée.
+
+## ADR-011 — Produit abstrait
+
+**Statut :** retenue pour le TP3.
+
+**Contexte :** Les trois familles partagent une identité et un prix, mais seule une famille gère un stock physique.
+
+**Alternatives :**
+- Donner un stock fictif aux produits numériques.
+- Séparer les comportements par héritage.
+
+**Décision :** Extraire Produit et rendre le poids et le délai abstraits.
+
+**Justification :** Le panier peut manipuler les trois familles par le même contrat.
+
+**Conséquences :** Les anciennes constructions de produits stockés utilisent ProduitEnStock. La coopérative délègue la valorisation.
+
+## ADR-012 — Paiements et injection de passerelle
+
+**Statut :** retenue pour le TP3.
+
+**Contexte :** Les quatre moyens diffèrent par leurs contrôles et le moment de l’encaissement.
+
+**Alternatives :**
+- Sélectionner le moyen dans Commande.
+- Déléguer à une ABC et injecter une passerelle par protocole.
+
+**Décision :** Fournir le moyen à payer et la passerelle à PaiementCarte.
+
+**Justification :** Une passerelle locale peut simuler un refus de manière déterministe.
+
+**Conséquences :** Le reçu distingue acceptation et encaissement. Aucun service bancaire réel n’est utilisé.
+
+## ADR-013 — Strategy pour les remises
+
+**Statut :** retenue pour le TP3.
+
+**Contexte :** Le tarif dépend du choix de l’appelant.
+
+**Alternatives :**
+- Imposer la remise selon le client.
+- Injecter une PolitiqueRemise.
+
+**Décision :** Appliquer la stratégie au brut une fois et utiliser SansRemise uniquement si la politique est absente.
+
+**Justification :** Une stratégie personnalisée peut être utilisée sans héritage.
+
+**Conséquences :** Le constructeur refuse avant réservation tout net non décimal, non fini, hors centime, nul, négatif ou supérieur au brut.
+
+## ADR-014 — Historique de la commande
+
+**Statut :** retenue pour le TP3.
+
+**Contexte :** Le catalogue et les tarifs peuvent évoluer après validation.
+
+**Alternatives :**
+- Recalculer les valeurs à chaque consultation.
+- Figer les conditions à la création.
+
+**Décision :** Conserver les prix unitaires, le net, le poids cumulé, le délai maximal et les frais.
+
+**Justification :** Une mutation de stratégie ou de produit ne doit pas changer les conditions convenues.
+
+**Conséquences :** Les calculs précèdent la réservation atomique du constructeur. Un échec de réservation entraîne une restauration en ordre inverse.
+
+## ADR-015 — Transition avant débit
+
+**Statut :** retenue pour le TP3.
+
+**Contexte :** Un deuxième appel au paiement peut produire un effet externe.
+
+**Alternatives :**
+- Vérifier le statut après le débit.
+- Contrôler la transition avant tout appel au moyen.
+
+**Décision :** Vérifier PAYEE, demander le paiement, conserver le reçu puis changer le statut.
+
+**Justification :** Une transition interdite ne doit produire aucun débit.
+
+**Conséquences :** Un refus conserve les réservations pour une nouvelle tentative. La protection séquentielle ne garantit ni concurrence sûre ni idempotence distribuée.

@@ -1,6 +1,6 @@
 # SoukConnect — Stratégie de tests
 
-> Version 0.2 · TP2 — Quality Engineering
+> TP3 · Validation technique · 18 décembre 2026
 
 ## 1. Objectif
 
@@ -45,6 +45,14 @@ Les données utilisées dans les tests sont fictives.
 | tests/test_commande.py | Transactions et cycle de vie |
 | tests/test_demo.py | Parcours métier complet |
 
+Les trois fichiers officiels TP3 sont `test_hierarchie.py` (10 cas), `test_paiement.py` (16) et `test_remise.py` (4). Les compléments historiques regroupent aussi les tests des exceptions et les fichiers de robustesse du client, du produit, du panier et de la commande.
+
+| Fichier supplémentaire M07 | Cas collectés | Objet |
+|---|---:|---|
+| `test_hierarchie_robustesse.py` | 20 | Invariants physiques et catalogue mixte |
+| `test_paiement_robustesse.py` | 32 | Validation et simulation des paiements |
+| `test_commande_tp3_robustesse.py` | 18 | Calculs figés, erreurs et transitions |
+
 ## 5. Matrice de traçabilité
 
 ### Coopératives
@@ -83,9 +91,9 @@ Les données utilisées dans les tests sont fictives.
 | RM-FIN-004 | Prix NaN ou infini | Refus |
 | RM-FIN-005 | Modification du prix après commande | Montant historique inchangé |
 | RM-FIN-006 | Modification de la politique de livraison après commande | Frais historiques inchangés |
-| RM-FIN-007 | Sous-total de 499.99 DH | Livraison de 35 DH |
-| RM-FIN-007 | Sous-total de 500 DH | Livraison de 35 DH |
-| RM-FIN-007 | Sous-total de 500.01 DH | Livraison gratuite |
+| RM-FIN-007 | Net physique de 499.99 DH | Livraison de 35 DH |
+| RM-FIN-007 | Net physique de 500 DH | Livraison de 35 DH |
+| RM-FIN-007 | Net physique de 500.01 DH | Livraison gratuite |
 
 ### Clients
 
@@ -133,6 +141,19 @@ Les données utilisées dans les tests sont fictives.
 | RM-CMD-010 | Modification directe de l'historique | Refus |
 | RM-CMD-011 | Commande contenant plusieurs coopératives | Statut global cohérent |
 
+### Extensions TP3
+
+Les noms abrégés désignent les suites officielles et leurs compléments de robustesse.
+
+| Règles | Scénario et résultat contrôlé | Suite |
+|---|---|---|
+| RM-PRD-011 à 013, RM-COOP-005 | Poids ou délai invalide refusé, aucun stock fictif, catalogue valorisé après réservation | Hiérarchie |
+| RM-FIN-007 à 009 | Seuil sur le net, gratuité numérique, remise mutable appelée une fois, erreur avant réservation | Remise et commande TP3 |
+| RM-CMD-001 à 011 | Panier vide refusé, lignes et prix figés, cycle et annulation contrôlés | Commande historique et robustesse |
+| RM-CMD-012 et 013 | Poids et délai stables, restauration inverse après rupture sur la dernière ligne | Commande TP3 |
+| RM-PAY-001 à 004 | Types, bornes, Luhn, mobile, références, refus sans opération et encaissement différé | Paiement |
+| RM-PAY-005 à 007 | Seconde tentative après refus, aucun débit après annulation, reçu conservé | Paiement et commande TP3 |
+
 ## 6. Non-régression
 
 Les quatre tests du TP1 doivent continuer à passer pendant toute l'évolution de SoukConnect.
@@ -157,7 +178,7 @@ ruff format --check .
 - Les limites architecturales sont documentées.
 - Les usages de l'IA sont déclarés dans IA.md.
 
-Le support pédagogique annonce 52 tests réussis. Les tests supplémentaires de SoukConnect pourront augmenter ce nombre.
+Le support TP2 annonçait 52 tests. Les résultats ci-dessous incluent les compléments du projet.
 
 ## 9. Évolutions futures
 
@@ -165,6 +186,15 @@ La couverture de code, SonarQube, les tests de sécurité, les tests de performa
 
 ## 10. État de validation
 
-Cette stratégie définit les scénarios à implémenter.
+| Étape | Réussites | Échecs |
+|---|---:|---:|
+| TP2 livré | 156 | 0 |
+| M03-B | 161 | 5 |
+| M04 | 171 | 11 |
+| M05 | 174 | 12 |
+| M06 | 186 | 0 |
+| M07 | 256 | 0 |
 
-Aucun scénario supplémentaire n'est considéré comme réussi avant l'exécution effective de son test automatisé.
+La répartition pédagogique fournie attribue 82 cas au support (52 TP2 et 30 TP3) et 104 aux compléments historiques. Git permet d’identifier 41 cas dans les trois fichiers ajoutés par `6334bcd` (19 produit, 10 panier, 12 commande). L’attribution des 11 autres cas TP2 ne peut pas être établie par ce seul commit.
+
+Pytest confirme indépendamment 186 cas antérieurs et 70 nouveaux. Les 256 cas collectés réussissent sous Windows avec Python 3.13.15. Ruff confirme le format des 38 fichiers examinés, dont 29 fichiers Python. Aucun service externe n’est nécessaire.

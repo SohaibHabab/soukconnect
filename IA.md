@@ -154,3 +154,19 @@ L'analyse critique, la vérification des invariants et les tests automatisés re
 - La transition est contrôlée avant tout débit pour empêcher un second paiement séquentiel. Un refus laisse la commande et ses réservations intactes. PAYEE signifie que le moyen a accepté la demande, avec encaissement éventuellement différé. L’annulation conserve le reçu sans remboursement. Simulation locale sans garantie de concurrence ni d’idempotence distribuée.
 - Vérifications en mémoire réussies sur les seuils, le panier mixte, les données historiques, les stratégies personnalisées et invalides, le refus suivi d’une nouvelle tentative, les doubles opérations et la restauration inverse. Pytest : 186 réussites sur 186. Ruff sans erreur, 34 fichiers conformes. Démonstration exécutée avec 423,80 DH à encaisser. Codex prépare le diff pour audit indépendant.
 - Compréhension, relecture et validation finale à la charge de l’étudiant avant commit M06.
+
+## 2026-12-18 — TP3, M07 — Robustesse, documentation et audit
+
+- L’étudiant rapporte l’autorisation exceptionnelle d’utiliser intégralement ChatGPT et Codex. Selon son compte rendu, ChatGPT a reconstruit M06 sous Linux depuis M02 et les trois diffs, avec normalisation temporaire des fins de ligne. Les 186 cas ont réussi en 0,41 s, la démonstration a fonctionné et les arbres syntaxiques des trois fichiers officiels TP3 correspondaient au support du professeur. Ruff était indisponible dans cet environnement.
+- Codex a comparé le diff M06 à l’export, relancé les contrôles Windows et clôturé M06 par le commit 218c11e. Il a réutilisé la validation des montants pour refuser dès la construction les plafonds bancaires de type incorrect, non finis ou non positifs.
+- Codex a ajouté 70 cas permanents (20 hiérarchie, 32 paiement, 18 commande), rédigé les diagrammes et les ADR-011 à 015, actualisé les règles, le cycle, la matrice et les guides, puis préparé les exports pour audit.
+- Windows, Python 3.13.15 : 186 anciens cas vérifiés séparément et 256 réussites sur 256 au total. Ruff sans erreur, 38 fichiers conformes. Démonstration réussie avec 423,80 DH restant à encaisser. La répartition pédagogique 82 officiels et 104 compléments historiques est rapportée par l’étudiant. Le seul commit 6334bcd ne permet pas d’attribuer les 52 cas TP2 annoncés.
+- Limites : diagrammes relus en source sans rendu Mermaid local, simulation en mémoire sans remboursement ni garantie de concurrence. L’étudiant reste responsable de la relecture, de la compréhension et de la validation avant livraison.
+
+## 2026-12-18 — TP3, M08 — Préparation de la livraison
+
+- L’étudiant rapporte une autorisation exceptionnelle d’utilisation intégrale de l’IA. Selon son compte rendu, ChatGPT a reconstruit M07 sous Linux depuis M02 et quatre diffs après normalisation des fins de ligne. Les 256 tests ont réussi en 0,47 s et la démonstration a donné 423,80 DH. La comparaison AST des trois suites officielles TP3 avec le support a réussi. Ruff était indisponible dans cet environnement.
+- Codex a comparé le diff local à l’export M07, vérifié les références distantes et les tags, contrôlé la présence des six diagrammes et des quinze ADR et actualisé la documentation de livraison. GitHub CLI était indisponible lors du contrôle préalable.
+- Les paiements sont simulés en mémoire, sans remboursement réel ni garantie de concurrence ou d’idempotence distribuée. Le rendu graphique Mermaid reste à vérifier sur GitHub.
+- La revue technique assistée par IA ne constitue pas une approbation GitHub par un binôme. Le projet est individuel. L’étudiant doit relire les changements, confirmer les modalités de relecture applicables et autoriser la fusion avant livraison.
+- Codex a confirmé sous Windows 256 cas collectés et réussis, Ruff sans erreur, 38 fichiers conformes et une démonstration à 423,80 DH. Le diff a été contrôlé avant publication et les suites officielles TP3 sont inchangées.

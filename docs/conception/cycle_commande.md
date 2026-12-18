@@ -1,6 +1,6 @@
 # SoukConnect — Cycle de vie des commandes
 
-> Version 0.2 · TP2 — Order Management
+> TP3 · Réservation et paiement
 
 ## 1. Objectif
 
@@ -14,7 +14,7 @@ stateDiagram-v2
 
     [*] --> EN_ATTENTE : Creation
 
-    EN_ATTENTE --> PAYEE : payer()
+    EN_ATTENTE --> PAYEE : payer(moyen)
     EN_ATTENTE --> ANNULEE : annuler()
 
     PAYEE --> EXPEDIEE : expedier()
@@ -40,46 +40,58 @@ Toute transition non autorisée déclenche une exception TransitionInterdite.
 
 Une transition refusée ne modifie ni le statut, ni l'historique, ni le stock.
 
-## 4. Création transactionnelle
+## 4. Création transactionnelle et tentative de paiement
 
 ```mermaid
 sequenceDiagram
-    actor Acheteur
-    participant Panier
-    participant Commande
-    participant Produit
-
-    Acheteur->>Commande: depuis_panier(panier)
-    Commande->>Panier: Consulter les lignes
-
-    alt Panier vide
-        Commande-->>Acheteur: PanierVide
-    else Panier non vide
-        loop Chaque ligne
-            Commande->>Produit: reserver(quantite)
-            Produit-->>Commande: Resultat
-        end
-
-        alt Toutes les reservations reussissent
-            Commande->>Commande: Figer prix et livraison
-            Commande->>Commande: Initialiser la commande
-            Commande->>Panier: vider()
-            Commande-->>Acheteur: Commande EN_ATTENTE
-        else Une reservation echoue
-            loop Reservations deja effectuees
-                Commande->>Produit: liberer(quantite)
+    actor A as Acheteur
+    participant C as Commande
+    participant P as Panier
+    participant R as PolitiqueRemise
+    participant S as Produits
+    participant M as MoyenPaiement
+    A->>C: depuis_panier(panier, remise)
+    C->>P: Lire les lignes du panier non vide
+    C->>C: Figer les prix et calculer le brut
+    C->>R: appliquer(brut)
+    R-->>C: Net
+    C->>C: Valider le net et figer poids, délai et frais
+    C->>S: Réserver les lignes dans l’ordre
+    alt Réservation partielle en échec
+        C->>S: Libérer les réservations réussies en sens inverse
+        C-->>A: Exception, panier intact
+    else Réservation complète
+        C->>C: Attribuer le numéro
+        C->>P: vider()
+        C-->>A: Commande en attente
+        loop Tentative initiale puis nouvelle tentative éventuelle après refus
+            A->>C: payer(moyen)
+            C->>C: Vérifier la transition vers PAYEE
+            alt Transition interdite
+                C-->>A: TransitionInterdite avant débit
+            else Transition autorisée
+                C->>M: payer(total)
+                alt Refus
+                    M-->>C: PaiementRefuse
+                    C-->>A: Refus, stock réservé et historique intact
+                else Acceptation
+                    M-->>C: RecuPaiement
+                    C->>C: Conserver le reçu et passer à PAYEE
+                    C-->>A: Reçu
+                end
             end
-            Commande-->>Acheteur: StockInsuffisant
         end
     end
 ```
+
+Une erreur de remise interrompt la création avant le premier appel à `reserver`. Un refus de paiement survient après la création. La commande existe déjà et le panier est vide. L’acheteur peut réessayer ou annuler.
 
 ## 5. Garanties transactionnelles
 
 ### Création réussie
 
 - Toutes les quantités demandées sont réservées.
-- Les prix unitaires et les frais de livraison sont figés.
+- Les prix unitaires, le net après remise, le poids total, le délai maximal et les frais sont figés.
 - La commande reçoit un numéro.
 - Le statut initial est EN_ATTENTE.
 - Le panier est vidé.
@@ -99,7 +111,7 @@ L'annulation restitue les quantités réservées une seule fois.
 
 Une seconde tentative d'annulation est refusée sans modification du stock.
 
-Au TP2, l'annulation d'une commande payée est autorisée conformément au sujet. Le remboursement financier réel sera traité lors d'une évolution ultérieure.
+Une annulation depuis PAYEE conserve le reçu. Aucun remboursement réel n’est effectué.
 
 ## 7. Intégrité financière
 
@@ -107,8 +119,8 @@ Le montant d'une commande est calculé à partir de ses propres lignes, et non d
 
 Les frais de livraison sont déterminés au moment de la création :
 
-- Sous-total supérieur à 500 DH : livraison gratuite.
-- Sous-total inférieur ou égal à 500 DH : livraison de 35 DH.
+- Poids nul ou net après remise strictement supérieur à 500 DH : livraison gratuite.
+- Poids positif et net inférieur ou égal à 500 DH : livraison de 35 DH.
 
 Une modification ultérieure des tarifs ne doit pas modifier le montant d'une commande existante.
 
@@ -118,7 +130,9 @@ L'historique conserve la succession des statuts traversés par la commande.
 
 Il est consultable en lecture seule et ne peut être modifié que par une transition autorisée.
 
-## 9. Limites du TP2
+`PAYEE` indique que le moyen a accepté la demande. Le reçu immuable indique si le montant a été encaissé dans la simulation. Un virement ou un paiement à la livraison reste à encaisser.
+
+## 9. Limites du TP3
 
 Les garanties transactionnelles concernent une exécution en mémoire, sans accès concurrent.
 
@@ -134,8 +148,4 @@ Ces évolutions sont volontairement reportées afin de conserver un modèle mét
 
 ## 10. Validation
 
-Règles associées : RM-CMD-001 à RM-CMD-011 et RM-FIN-005 à RM-FIN-007.
-
-Les comportements décrits devront être confirmés par les tests automatisés.
-
-**État :** contrat de conception, implémentation à venir.
+Les scénarios de création, de refus et d’annulation sont reliés aux règles RM-CMD-001 à 013, RM-FIN-005 à 009 et RM-PAY-001 à 007 dans la [stratégie de tests](strategie_tests.md).
