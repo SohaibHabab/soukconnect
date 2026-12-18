@@ -15,11 +15,13 @@ Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA,
 
 Une coopérative publie des produits en stock, sur mesure ou numériques. Le panier vérifie leur disponibilité et la commande réserve le stock, applique une remise facultative et fige les conditions de livraison. Quatre moyens de paiement simulés produisent des reçus. Aucun débit bancaire réel n’est effectué.
 
+Le TP4 ajoute l’annulation et le rétablissement dans le panier, une file de préparation des commandes acceptées et un catalogue indexé par SKU et nom de coopérative. Chaque historique refuse la réinscription d’une action encore présente dans l’une de ses deux piles. Pour rejouer une action annulée, utiliser `retablir()`. Voir les [structures linéaires](docs/conception/structures_lineaires.md) et le [rapport de mesures](docs/mesures/predictions_tp4.md).
+
 Consulter la [documentation technique](docs/README.md) et le [journal IA](IA.md).
 
 ## Installer le projet
 
-Python 3.12 minimum. Le TP3 a été vérifié sous Python 3.13.15.
+Python 3.12 minimum. Le TP4 a été vérifié sous Python 3.13.15.
 
 ```powershell
 git clone https://github.com/SohaibHabab/soukconnect.git
@@ -39,7 +41,9 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
-Les 256 tests du TP3 réussissent, dont 186 cas historiques et 70 nouveaux cas de robustesse ajoutés en M07. Voir la [répartition des cas](docs/conception/strategie_tests.md).
+La suite de 294 tests comprend les 256 tests du TP3, les 16 tests officiels TP4 et 22 tests de robustesse TP4. Voir la [répartition des cas](docs/conception/strategie_tests.md).
+
+Pour reproduire les mesures depuis la racine, lancer `python -m mesures.mesure_tp4`. Les temps varient selon la machine.
 
 ## Structure du dépôt
 
@@ -48,7 +52,7 @@ soukconnect/   code de l'application (paquet Python)
 tests/         tests automatisés (pytest)
 web/           pages web (ateliers A1 à A3, interface du TP8)
 docs/          conception, mesures, documentation
-mesures/       futurs scripts de mesure de performance (TP4, TP5)
+mesures/       scripts de mesure de performance du TP4
 IA.md          journal d'utilisation de l'IA
 ```
 
@@ -56,8 +60,8 @@ IA.md          journal d'utilisation de l'IA
 
 - [x] TP1 · Environnement et Git
 - [x] TP2 · Modèle objet
-- [ ] TP3 · Héritage et interfaces — implémentation et validation technique terminées (256 tests réussis). Après validation humaine et fusion, le tag `tp3` identifiera la version livrée.
-- [ ] TP4 · Structures linéaires
+- [x] TP3 · Héritage et interfaces — livré sous le tag `tp3`
+- [ ] TP4 · Structures linéaires — implémentation terminée, livraison en préparation
 - [ ] TP5 · Arbres et complexité
 - [ ] TP6 · Tests et qualité
 - [ ] TP7 · Travail collaboratif

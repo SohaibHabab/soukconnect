@@ -1,6 +1,6 @@
 # SoukConnect — Règles métier
 
-> TP3 · Catalogue et transactions
+> TP3 et TP4 · Catalogue et transactions
 
 ## 1. Principes fondamentaux
 
@@ -31,7 +31,7 @@ Chaque objet protège ses propres invariants. Toute opération métier refusée 
 | RM-PRD-007 | Toute quantité de mouvement est un entier strictement positif, hors booléens. |
 | RM-PRD-008 | Une réservation supérieure au stock disponible est refusée sans modification du stock. |
 | RM-PRD-009 | Le stock est modifié uniquement par les opérations métier autorisées. |
-| RM-PRD-010 | Les SKU doivent être globalement uniques. Leur contrôle global sera introduit avec le catalogue centralisé. |
+| RM-PRD-010 | Le SKU est unique dans chaque instance de Catalogue. Il n’existe pas de registre persistant partagé entre instances. |
 | RM-PRD-011 | Produit est abstrait. ProduitEnStock réserve les unités disponibles et expédie en 3 jours. |
 | RM-PRD-012 | ProduitSurMesure ajoute à ces 3 jours un délai de fabrication entier positif hors booléens. Les deux familles physiques exigent un poids Decimal fini strictement positif. |
 | RM-PRD-013 | ProduitNumerique a un poids Decimal nul et un délai nul. Comme le sur-mesure, il accepte toute quantité valide sans stock à réserver, restituer ou valoriser. |
@@ -106,6 +106,20 @@ Chaque objet protège ses propres invariants. Toute opération métier refusée 
 | RM-PAY-006 | PaiementRefuse laisse la commande en attente sans reçu et conserve historique et réservations. Une autre tentative ou une annulation reste possible. |
 | RM-PAY-007 | Une annulation après acceptation conserve le reçu sans remboursement réel. |
 
+## Structures linéaires du TP4
+
+| Identifiant | Règle métier |
+|---|---|
+| RM-FILE-001 | Seule une commande PAYEE peut être ajoutée à la file de préparation, même en cas d’encaissement différé. La file ne surveille pas les changements ultérieurs de statut. |
+| RM-FILE-002 | La prochaine commande est la première admise encore en attente de préparation. Son rang vaut 1. La consultation ne la retire pas. |
+| RM-HIS-001 | Une action réussie devient annulable et efface les rétablissements possibles. Une action refusée laisse les piles intactes. |
+| RM-HIS-002 | Transférer une action seulement après une annulation ou un rétablissement réussi. La restauration reste soumise au stock disponible. |
+| RM-HIS-003 | Retirer ou modifier une ligne absente lève KeyError. L’annulation d’un retrait rétablit le produit réel et sa quantité avec une instance d’action dédiée. |
+| RM-HIS-004 | Dans un historique, executer refuse par ValueError toute instance déjà annulable ou rétablissable, avant mutation. Deux instances égales restent distinctes, même sans hachage. |
+| RM-HIS-005 | Transférer les identifiants avec les actions après succès. Un échec préserve les deux index. Effacer le futur libère les identifiants correspondants et permet une nouvelle inscription. |
+| RM-CAT-001 | Refuser tout ajout en double sans modifier les index. Un retrait met à jour les deux index et supprime une liste secondaire devenue vide. |
+| RM-CAT-002 | Regrouper les produits par nom de coopérative, homonymes compris. Retourner une copie de la liste dans l’ordre d’ajout. |
+
 ## 8. Évolutions futures
 
 Les fonctionnalités suivantes sont volontairement reportées :
@@ -124,4 +138,4 @@ Ces évolutions ne doivent pas compromettre la simplicité ni la compatibilité 
 
 Chaque invariant doit être associé à des scénarios de test pertinents. Une règle métier n'est considérée comme validée qu'après vérification de son implémentation.
 
-Voir la [matrice de traçabilité](strategie_tests.md) pour les scénarios vérifiés au TP3.
+Voir la [matrice de traçabilité](strategie_tests.md) pour les scénarios vérifiés aux TP3 et TP4.
