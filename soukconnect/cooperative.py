@@ -21,6 +21,7 @@ class Cooperative:
         self._nom = nom_normalise
         self._ville = ville.strip()
         self._produits: list[Produit] = []
+        self._skus: set[str] = set()
 
     @property
     def nom(self) -> str:
@@ -41,10 +42,11 @@ class Cooperative:
         if produit.cooperative is not self:
             raise ValueError("Impossible de publier un produit d'une autre coopérative")
 
-        if any(article.sku == produit.sku for article in self._produits):
+        if produit.sku in self._skus:
             raise ValueError(f"Le SKU {produit.sku} est déjà publié")
 
         self._produits.append(produit)
+        self._skus.add(produit.sku)
 
     def valeur_stock(self) -> Decimal:
         """Calcule la valeur commerciale du stock disponible."""

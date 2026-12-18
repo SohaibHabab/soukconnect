@@ -170,3 +170,18 @@ L'analyse critique, la vérification des invariants et les tests automatisés re
 - Les paiements sont simulés en mémoire, sans remboursement réel ni garantie de concurrence ou d’idempotence distribuée. Le rendu graphique Mermaid reste à vérifier sur GitHub.
 - La revue technique assistée par IA ne constitue pas une approbation GitHub par un binôme. Le projet est individuel. L’étudiant doit relire les changements, confirmer les modalités de relecture applicables et autoriser la fusion avant livraison.
 - Codex a confirmé sous Windows 256 cas collectés et réussis, Ruff sans erreur, 38 fichiers conformes et une démonstration à 423,80 DH. Le diff a été contrôlé avant publication et les suites officielles TP3 sont inchangées.
+
+## 2026-12-18 — TP4, M01 — Initialisation
+
+- Selon l’étudiant, le professeur autorise exceptionnellement l’assistance intégrale au développement. Pour les prédictions, l’étudiant rapporte que le professeur autorise l’aide de l’IA lorsqu’il ne connaît pas une réponse.
+- Codex a vérifié la base TP3 (256 tests réussis, Ruff conforme), créé la branche dédiée et lu les 19 blocs du support local extrait par ChatGPT du site du professeur.
+- Codex a copié le modèle de l’étape 2 à l’identique dans docs/mesures/predictions_tp4.md, sans proposer ni remplir les réponses. ChatGPT a ensuite aidé l’étudiant à compléter les prédictions.
+
+## 2026-12-18 — TP4, M02 et M03 — Structures linéaires et catalogue
+
+- L’étudiant rapporte l’autorisation exceptionnelle de l’assistance intégrale au développement, y compris les exercices « À vous ». L’étudiant a enregistré les prédictions complétées avec l’aide de ChatGPT avant la reprise. Codex en a préservé toutes les valeurs.
+- À partir des 19 blocs du support du professeur extraits par ChatGPT, Codex a repris Pile et FileChainee et complété les cinq méthodes de FileCommandes avec deque. L’admission vérifie PAYEE, y compris en cas d’encaissement différé. Deux dérogations locales Ruff N818 conservent les noms PileVide et FileVide du support.
+- Codex a intégré les actions du panier par son interface publique. Le retrait mémorise l’objet réel et sa quantité. L’historique ne déplace une action qu’après réussite et conserve la possibilité de rétablir après un échec. Une action personnalisée reste responsable de ses mutations partielles. Des changements extérieurs du panier ou du stock peuvent empêcher une opération inverse.
+- Codex a intégré le catalogue par SKU, nettoyé les entrées secondaires vides au retrait et ajouté un ensemble privé de SKU à Cooperative sans changer l’ordre de publication. Les coopératives homonymes partagent les résultats de recherche par nom.
+- Le bloc officiel de 161 lignes a été extrait et son arbre syntaxique comparé au fichier de tests. Les 256 cas historiques et les 16 cas TP4 réussissent, soit 272 sur 272. Ruff ne signale aucune erreur et confirme le format de 44 fichiers. La démonstration conserve le total de 423,80 DH.
+- Des contrôles en mémoire ont vérifié les files vides et réutilisées, les erreurs d’historique suivies de nouvelles tentatives, la restauration du bon objet pour un même SKU et les deux index du catalogue mixte. Le diff est préparé pour audit avant commit. Aucune mesure de performance réalisée.
