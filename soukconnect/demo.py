@@ -6,6 +6,7 @@ from soukconnect.client import Client
 from soukconnect.commande import Commande
 from soukconnect.cooperative import Cooperative
 from soukconnect.outils import formater_prix
+from soukconnect.paiement import PaiementLivraison
 from soukconnect.panier import Panier
 from soukconnect.produit import ProduitEnStock
 
@@ -13,7 +14,7 @@ from soukconnect.produit import ProduitEnStock
 def main() -> None:
     print("=" * 60)
     print("SOUKCONNECT | Moroccan Artisan Marketplace")
-    print("TP2 - Demonstration du modele objet")
+    print("TP3 - Commande et paiement simulé")
     print("=" * 60)
 
     # 1. Catalogue de la cooperative
@@ -57,7 +58,7 @@ def main() -> None:
 
     # 3. Reservation et paiement simule
     commande = Commande.depuis_panier(panier)
-    commande.payer()
+    recu = commande.payer(PaiementLivraison())
 
     print("\n[3] COMMANDE")
     print(f"Commande {commande.numero} — {commande.statut.value}")
@@ -69,6 +70,13 @@ def main() -> None:
     print("-" * 60)
     print(f"  Livraison : {formater_prix(commande.frais_livraison())}")
     print(f"  Total     : {formater_prix(commande.total())}")
+
+    print(f"Poids total : {commande.poids_kg()} kg")
+    print(f"Délai de livraison : {commande.delai_livraison_jours()} jours")
+    print(f"Moyen de paiement : {recu.moyen}")
+    print(f"Référence : {recu.reference}")
+    libelle = "Montant encaissé" if recu.encaisse else "Reste à encaisser"
+    print(f"{libelle} : {formater_prix(recu.montant)}")
 
     # 4. Verification des invariants
     print("\n[4] CONTROLE TRANSACTIONNEL")

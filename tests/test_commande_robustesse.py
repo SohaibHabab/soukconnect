@@ -17,6 +17,7 @@ from soukconnect.exceptions import (
     StockInsuffisant,
     TransitionInterdite,
 )
+from soukconnect.paiement import PaiementLivraison
 from soukconnect.panier import Panier
 from soukconnect.produit import ProduitEnStock
 
@@ -119,7 +120,7 @@ def test_frais_livraison_figes(commande, monkeypatch):
 
 
 def test_cycle_vie_complet(commande):
-    commande.payer()
+    commande.payer(PaiementLivraison())
     commande.expedier()
     commande.livrer()
 
@@ -143,7 +144,7 @@ def test_action_avant_paiement_refusee(commande, action):
 
 
 def test_annulation_apres_expedition_refusee(commande, produit):
-    commande.payer()
+    commande.payer(PaiementLivraison())
     commande.expedier()
 
     with pytest.raises(TransitionInterdite):
@@ -156,7 +157,7 @@ def test_annulation_apres_expedition_refusee(commande, produit):
 @pytest.mark.parametrize("payee", [False, True])
 def test_annulation_restitue_stock(commande, produit, payee):
     if payee:
-        commande.payer()
+        commande.payer(PaiementLivraison())
 
     commande.annuler()
 
@@ -177,7 +178,7 @@ def test_paiement_apres_annulation_refuse(commande):
     commande.annuler()
 
     with pytest.raises(TransitionInterdite):
-        commande.payer()
+        commande.payer(PaiementLivraison())
 
 
 def test_ligne_commande_immuable(commande):
