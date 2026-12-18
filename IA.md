@@ -104,3 +104,69 @@ Les améliorations pertinentes sont identifiées, mais aucune nouvelle classe de
 Une proposition générée par une IA peut illustrer correctement les principes de la programmation orientée objet tout en présentant des insuffisances métier.
 
 L'analyse critique, la vérification des invariants et les tests automatisés restent indispensables avant toute intégration.
+
+## 2026-12-17 — TP3, étape 2 — Codex
+
+**Mission** — Assistance au refactoring fourni par le support TP3.
+
+- Conservation de la hiérarchie locale avec Produit abstrait et ProduitEnStock concret. Ajout du saut de ligne final dans produit.py.
+- Migration de 25 constructions dans la démonstration et six fichiers de tests. Les fabriques de produits stockés indiquent le type concret. Panier et Commande conservent le contrat Produit. Aucune assertion modifiée.
+- Cooperative.valeur_stock() additionne les résultats de chaque article à partir de Decimal("0"). Délégation vérifiée séparément en mémoire.
+- Avant migration, 41 tests réussis, 62 échecs et 53 erreurs. Après migration, 156 tests réussis sur 156. Ruff ne signale aucune erreur et valide le format des 29 fichiers. Démonstration réussie avec un total de 423,80 DH.
+- Relecture humaine à effectuer sur le diff, les annotations et la conformité au support avant validation.
+
+## 2026-12-17 — TP3, M03 — Codex
+
+- Historique rappelé par l’étudiant : validation des 52 tests officiels TP2 lors du commit 6334bcd et assistance initiale de ChatGPT pour adapter produit.py en M02.
+- Codex a préparé les squelettes de ProduitSurMesure et ProduitNumerique avec les signatures, les appels à super() et les TODO. Les opérations de disponibilité, de réservation, de libération et de valorisation restent héritées.
+- Intégration des 10 cas officiels TP3 dans tests/test_hierarchie.py. Seule la mise en forme a changé, équivalence syntaxique vérifiée.
+- Vérifications : 156 anciens tests réussis. Suite complète : 166 cas, 159 réussites et 7 échecs (2 liés aux TODO et 5 aux fonctionnalités de Commande prévues en M06). Ruff check sans erreur et 30 fichiers conformes au format.
+- Travail personnel restant : valider et mémoriser le délai et le poids du sur-mesure, compléter les propriétés de poids et les délais des deux classes, relire les contrats et les tests de substitution, puis relancer la suite.
+
+## 2026-12-17 — TP3, M03-B — Implémentation de la hiérarchie Produit
+
+- Selon l’étudiant, le professeur a exceptionnellement autorisé l’utilisation intégrale de l’IA, exercices « À vous » compris, compte tenu du délai de livraison.
+- D’après l’étudiant, ChatGPT a aidé à analyser le support, à choisir les solutions techniques et à préparer le prompt. Codex a écrit le code des six TODO et effectué les vérifications.
+- ProduitSurMesure valide et conserve un délai entier positif hors booléens et un poids Decimal fini strictement positif. Son poids est en lecture seule et son délai inclut l’expédition. ProduitNumerique a un poids Decimal nul et un délai nul. Les deux classes héritent des opérations sans stock.
+- Contrôles en mémoire réussis sur six délais et huit poids invalides, les délais et poids valides, la lecture seule, les quantités, la disponibilité, la réservation et la libération sans mutation, le panier mixte et la valorisation des trois types dans une coopérative.
+- Pytest : 156 anciens tests réussis. Sur 166 tests, passage de 159 réussites et 7 échecs à 161 réussites et 5 échecs. Ruff ne signale aucune erreur et confirme le format des 30 fichiers.
+- M06 : la méthode de délai de Commande manque pour les trois cas de substitution et le délai maximal. Une commande numérique de 150 DH supporte encore 35 DH de frais. Aucun test masqué.
+- Codex prépare le diff des trois fichiers pour audit indépendant. La compréhension, la relecture et la validation finale restent à la charge de l’étudiant avant commit.
+
+## 2026-12-17 — TP3, M04 — Moyens de paiement
+
+- L’étudiant rapporte une autorisation exceptionnelle du professeur pour l’assistance intégrale par IA. Selon lui, ChatGPT a audité le diff M03 avant clôture. Codex a vérifié puis commité M03 (7742b83) et écrit l’intégralité de M04.
+- Codex a ajouté PaiementRefuse, les reçus immuables, le contrat abstrait, la passerelle injectable et les simulations carte, virement, livraison et mobile. Montants Decimal finis strictement positifs, Luhn ASCII, téléphone marocain et plafonds contrôlés.
+- Les 16 cas officiels intégrés donnent 10 réussites autonomes et 6 échecs sur la signature de Commande.payer. Bilan M04 de 171 réussites sur 182. Les 5 échecs antérieurs de livraison et les 6 échecs de paiement restent à traiter en M06, avec la gestion des reçus.
+- Contrôles en mémoire réussis sur les montants, les plafonds, les refus sans opération, les références, le reçu figé, la passerelle alternative, le masquage et les téléphones. Jetons fictifs à quatre chiffres et compteurs en mémoire uniquement, sans service bancaire ni garantie de sécurité réelle.
+
+## 2026-12-17 — TP3, M05 — Politiques de remise
+
+- Même autorisation exceptionnelle rapportée par l’étudiant. ChatGPT a participé à la revue préalable de M03 selon l’étudiant. Codex a implémenté le protocole et les trois stratégies, intégré les quatre cas officiels et contrôlé les résultats.
+- Aucun choix automatique de remise. Vérifications en mémoire réussies pour les taux de 0 %, 10 % et 15 %, le zéro, les Decimal, l’arrondi HALF_UP, la conservation du montant initial et une stratégie indépendante sans héritage.
+- Les trois tests autonomes passent. Commande.depuis_panier ne reçoit pas encore remise. Bilan de 174 réussites sur 186, avec 12 échecs d’intégration M06 (5 livraison, 6 paiement, 1 remise). Ruff sans erreur, 34 fichiers conformes. Codex a vérifié l’équivalence syntaxique des tests M04 et M05 avec le support et prépare le diff pour audit avant commit.
+
+## 2026-12-17 — TP3, M06 — Commande polymorphe
+
+- L’étudiant rapporte l’autorisation exceptionnelle d’une assistance intégrale par IA et l’audit indépendant de ChatGPT sur M04-M05, reconstruit depuis l’archive M02 et les diffs. Codex a confirmé les 174 réussites et 12 échecs d’intégration, vérifié le diff et créé le commit commun 247c7d6.
+- Codex a adapté Commande, migré les six appels historiques des tests et celui de la démonstration vers PaiementLivraison, sans modifier les assertions. La démonstration TP3 affiche le poids, le délai, le reçu et le montant restant à encaisser.
+- En complément du support, le constructeur valide avant réservation le net Decimal fini au centime, strictement positif et au plus égal au brut. Il fige le net après une seule application de la remise, les poids cumulés, le délai maximal et les frais sur le net. Les prix unitaires restent figés. Réservation atomique unique dans le constructeur, restauration inverse sur échec et vidage du panier après succès uniquement.
+- La transition est contrôlée avant tout débit pour empêcher un second paiement séquentiel. Un refus laisse la commande et ses réservations intactes. PAYEE signifie que le moyen a accepté la demande, avec encaissement éventuellement différé. L’annulation conserve le reçu sans remboursement. Simulation locale sans garantie de concurrence ni d’idempotence distribuée.
+- Vérifications en mémoire réussies sur les seuils, le panier mixte, les données historiques, les stratégies personnalisées et invalides, le refus suivi d’une nouvelle tentative, les doubles opérations et la restauration inverse. Pytest : 186 réussites sur 186. Ruff sans erreur, 34 fichiers conformes. Démonstration exécutée avec 423,80 DH à encaisser. Codex prépare le diff pour audit indépendant.
+- Compréhension, relecture et validation finale à la charge de l’étudiant avant commit M06.
+
+## 2026-12-18 — TP3, M07 — Robustesse, documentation et audit
+
+- L’étudiant rapporte l’autorisation exceptionnelle d’utiliser intégralement ChatGPT et Codex. Selon son compte rendu, ChatGPT a reconstruit M06 sous Linux depuis M02 et les trois diffs, avec normalisation temporaire des fins de ligne. Les 186 cas ont réussi en 0,41 s, la démonstration a fonctionné et les arbres syntaxiques des trois fichiers officiels TP3 correspondaient au support du professeur. Ruff était indisponible dans cet environnement.
+- Codex a comparé le diff M06 à l’export, relancé les contrôles Windows et clôturé M06 par le commit 218c11e. Il a réutilisé la validation des montants pour refuser dès la construction les plafonds bancaires de type incorrect, non finis ou non positifs.
+- Codex a ajouté 70 cas permanents (20 hiérarchie, 32 paiement, 18 commande), rédigé les diagrammes et les ADR-011 à 015, actualisé les règles, le cycle, la matrice et les guides, puis préparé les exports pour audit.
+- Windows, Python 3.13.15 : 186 anciens cas vérifiés séparément et 256 réussites sur 256 au total. Ruff sans erreur, 38 fichiers conformes. Démonstration réussie avec 423,80 DH restant à encaisser. La répartition pédagogique 82 officiels et 104 compléments historiques est rapportée par l’étudiant. Le seul commit 6334bcd ne permet pas d’attribuer les 52 cas TP2 annoncés.
+- Limites : diagrammes relus en source sans rendu Mermaid local, simulation en mémoire sans remboursement ni garantie de concurrence. L’étudiant reste responsable de la relecture, de la compréhension et de la validation avant livraison.
+
+## 2026-12-18 — TP3, M08 — Préparation de la livraison
+
+- L’étudiant rapporte une autorisation exceptionnelle d’utilisation intégrale de l’IA. Selon son compte rendu, ChatGPT a reconstruit M07 sous Linux depuis M02 et quatre diffs après normalisation des fins de ligne. Les 256 tests ont réussi en 0,47 s et la démonstration a donné 423,80 DH. La comparaison AST des trois suites officielles TP3 avec le support a réussi. Ruff était indisponible dans cet environnement.
+- Codex a comparé le diff local à l’export M07, vérifié les références distantes et les tags, contrôlé la présence des six diagrammes et des quinze ADR et actualisé la documentation de livraison. GitHub CLI était indisponible lors du contrôle préalable.
+- Les paiements sont simulés en mémoire, sans remboursement réel ni garantie de concurrence ou d’idempotence distribuée. Le rendu graphique Mermaid reste à vérifier sur GitHub.
+- La revue technique assistée par IA ne constitue pas une approbation GitHub par un binôme. Le projet est individuel. L’étudiant doit relire les changements, confirmer les modalités de relecture applicables et autoriser la fusion avant livraison.
+- Codex a confirmé sous Windows 256 cas collectés et réussis, Ruff sans erreur, 38 fichiers conformes et une démonstration à 423,80 DH. Le diff a été contrôlé avant publication et les suites officielles TP3 sont inchangées.

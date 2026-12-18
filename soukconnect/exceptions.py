@@ -28,3 +28,7 @@ class PanierVide(ErreurSoukConnect):
 
 class TransitionInterdite(ErreurSoukConnect):
     """L'action demandée est incompatible avec le statut actuel."""
+
+
+class PaiementRefuse(ErreurSoukConnect):
+    """Le moyen de paiement a refusé la transaction."""

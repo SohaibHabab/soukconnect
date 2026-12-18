@@ -17,8 +17,9 @@ from soukconnect.exceptions import (
     StockInsuffisant,
     TransitionInterdite,
 )
+from soukconnect.paiement import PaiementLivraison
 from soukconnect.panier import Panier
-from soukconnect.produit import Produit
+from soukconnect.produit import ProduitEnStock
 
 
 @pytest.fixture
@@ -28,7 +29,7 @@ def client():
 
 @pytest.fixture
 def produit():
-    return Produit("CER-01", "Vase artisanal", Decimal("180"), 10)
+    return ProduitEnStock("CER-01", "Vase artisanal", Decimal("180"), 10)
 
 
 @pytest.fixture
@@ -62,7 +63,7 @@ def test_creation_commande(panier, produit, client):
 
 
 def test_restauration_stock_si_echec(client, produit):
-    tapis = Produit("TAP-01", "Tapis", Decimal("250"), 5)
+    tapis = ProduitEnStock("TAP-01", "Tapis", Decimal("250"), 5)
 
     panier = Panier(client)
     panier.ajouter(produit, 2)
@@ -97,7 +98,7 @@ def test_prix_fige(commande, produit):
     ],
 )
 def test_seuil_livraison(client, prix, livraison):
-    produit = Produit("TAP-01", "Tapis", Decimal(prix), 1)
+    produit = ProduitEnStock("TAP-01", "Tapis", Decimal(prix), 1)
 
     panier = Panier(client)
     panier.ajouter(produit)
@@ -119,7 +120,7 @@ def test_frais_livraison_figes(commande, monkeypatch):
 
 
 def test_cycle_vie_complet(commande):
-    commande.payer()
+    commande.payer(PaiementLivraison())
     commande.expedier()
     commande.livrer()
 
@@ -143,7 +144,7 @@ def test_action_avant_paiement_refusee(commande, action):
 
 
 def test_annulation_apres_expedition_refusee(commande, produit):
-    commande.payer()
+    commande.payer(PaiementLivraison())
     commande.expedier()
 
     with pytest.raises(TransitionInterdite):
@@ -156,7 +157,7 @@ def test_annulation_apres_expedition_refusee(commande, produit):
 @pytest.mark.parametrize("payee", [False, True])
 def test_annulation_restitue_stock(commande, produit, payee):
     if payee:
-        commande.payer()
+        commande.payer(PaiementLivraison())
 
     commande.annuler()
 
@@ -177,7 +178,7 @@ def test_paiement_apres_annulation_refuse(commande):
     commande.annuler()
 
     with pytest.raises(TransitionInterdite):
-        commande.payer()
+        commande.payer(PaiementLivraison())
 
 
 def test_ligne_commande_immuable(commande):

@@ -1,6 +1,6 @@
 # SoukConnect — Règles métier
 
-> Version 0.2 · TP2 — Domain Core
+> TP3 · Catalogue et transactions
 
 ## 1. Principes fondamentaux
 
@@ -16,7 +16,7 @@ Chaque objet protège ses propres invariants. Toute opération métier refusée 
 | RM-COOP-002 | Une coopérative ne peut publier que ses propres produits. |
 | RM-COOP-003 | Un SKU ne peut pas être publié deux fois dans le même catalogue. |
 | RM-COOP-004 | Le catalogue est consultable sans permettre sa modification directe. |
-| RM-COOP-005 | La valeur du stock correspond à la valeur totale des articles disponibles au prix de vente courant. |
+| RM-COOP-005 | La coopérative additionne les valeurs de stock de ses produits. Seuls les articles en stock contribuent au prix de vente courant. |
 
 ## 3. Produits, prix et stock
 
@@ -27,11 +27,14 @@ Chaque objet protège ses propres invariants. Toute opération métier refusée 
 | RM-PRD-003 | Le nom du produit est obligatoire. |
 | RM-PRD-004 | Le prix est exclusivement représenté par un Decimal fini. |
 | RM-PRD-005 | Le prix reste strictement positif après arrondi au centime. |
-| RM-PRD-006 | Le stock est un entier positif ou nul, hors booléens. |
+| RM-PRD-006 | Le stock de ProduitEnStock est un entier positif ou nul, hors booléens. |
 | RM-PRD-007 | Toute quantité de mouvement est un entier strictement positif, hors booléens. |
 | RM-PRD-008 | Une réservation supérieure au stock disponible est refusée sans modification du stock. |
 | RM-PRD-009 | Le stock est modifié uniquement par les opérations métier autorisées. |
 | RM-PRD-010 | Les SKU doivent être globalement uniques. Leur contrôle global sera introduit avec le catalogue centralisé. |
+| RM-PRD-011 | Produit est abstrait. ProduitEnStock réserve les unités disponibles et expédie en 3 jours. |
+| RM-PRD-012 | ProduitSurMesure ajoute à ces 3 jours un délai de fabrication entier positif hors booléens. Les deux familles physiques exigent un poids Decimal fini strictement positif. |
+| RM-PRD-013 | ProduitNumerique a un poids Decimal nul et un délai nul. Comme le sur-mesure, il accepte toute quantité valide sans stock à réserver, restituer ou valoriser. |
 
 ## 4. Intégrité financière
 
@@ -43,7 +46,9 @@ Chaque objet protège ses propres invariants. Toute opération métier refusée 
 | RM-FIN-004 | Les prix NaN et infinis sont refusés. |
 | RM-FIN-005 | Le prix unitaire d'une ligne de commande est figé lors de sa création. |
 | RM-FIN-006 | Les frais de livraison sont figés lors de la création de la commande. |
-| RM-FIN-007 | La livraison est gratuite lorsque le sous-total dépasse strictement 500 DH. Sinon, elle coûte 35 DH. |
+| RM-FIN-007 | La livraison est gratuite si le poids total est nul ou si le net après remise dépasse strictement 500 DH. Sinon, elle coûte 35 DH. |
+| RM-FIN-008 | L’appelant choisit la politique. Par défaut SansRemise conserve le brut. RemisePro déduit 10 % et RemiseRamadan 15 %, avec arrondi du net au centime. |
+| RM-FIN-009 | Appliquer une seule fois la stratégie. Avant réservation, refuser tout net autre qu’un Decimal fini au centime, strictement positif et inférieur ou égal au brut. |
 
 ## 5. Clients
 
@@ -63,8 +68,8 @@ Chaque objet protège ses propres invariants. Toute opération métier refusée 
 | RM-PAN-001 | Un panier appartient à un seul client. |
 | RM-PAN-002 | Un produit apparaît au maximum une fois dans un panier, selon son SKU. |
 | RM-PAN-003 | Ajouter un produit existant cumule les quantités. |
-| RM-PAN-004 | La quantité totale demandée ne peut pas dépasser le stock disponible au moment de l'ajout ou de sa modification. |
-| RM-PAN-005 | Le panier vérifie le stock sans le réserver. |
+| RM-PAN-004 | Le panier vérifie la disponibilité de la quantité cumulée à chaque ajout ou modification. Seul ProduitEnStock impose une limite de stock. |
+| RM-PAN-005 | Le panier vérifie la disponibilité sans réserver de stock. |
 | RM-PAN-006 | Retirer une quantité supérieure ou égale à celle présente supprime la ligne. |
 | RM-PAN-007 | Retirer un produit absent déclenche une erreur explicite. |
 | RM-PAN-008 | Les lignes du panier sont protégées contre les modifications externes non contrôlées. |
@@ -85,7 +90,21 @@ Chaque objet protège ses propres invariants. Toute opération métier refusée 
 | RM-CMD-008 | Toute transition de statut respecte la table TRANSITIONS. |
 | RM-CMD-009 | Une annulation autorisée restitue le stock une seule fois. |
 | RM-CMD-010 | L'historique des statuts est consultable en lecture seule. |
-| RM-CMD-011 | Une commande peut contenir des produits de plusieurs coopératives, avec un statut global au TP2. |
+| RM-CMD-011 | Une commande peut contenir des produits de plusieurs coopératives, avec un statut global. |
+| RM-CMD-012 | Figer le net, la somme des poids multipliés par les quantités et le délai maximal avant réservation. |
+| RM-CMD-013 | Si une réservation échoue, libérer les lignes déjà réservées dans l’ordre inverse. |
+
+## Paiements simulés
+
+| Identifiant | Règle métier |
+|---|---|
+| RM-PAY-001 | Tout montant et tout plafond bancaire initial doivent être des Decimal finis strictement positifs. |
+| RM-PAY-002 | Carte de 13 à 19 chiffres ASCII après retrait des espaces, contrôle de Luhn et conservation des quatre derniers chiffres seulement. Plafond bancaire par défaut de 20 000 DH inclus. Seuls les débits acceptés sont enregistrés. |
+| RM-PAY-003 | Mobile de dix chiffres ASCII commençant par 06 ou 07 après retrait des espaces. Carte et mobile simulent un encaissement immédiat. |
+| RM-PAY-004 | Virement et paiement à la livraison restent à encaisser. La livraison accepte jusqu’à 3 000 DH inclus. |
+| RM-PAY-005 | Vérifier la transition avant l’appel pour interdire un second débit séquentiel. Après acceptation, conserver un reçu immuable (moyen, montant, référence, encaissement) et passer à PAYEE. |
+| RM-PAY-006 | PaiementRefuse laisse la commande en attente sans reçu et conserve historique et réservations. Une autre tentative ou une annulation reste possible. |
+| RM-PAY-007 | Une annulation après acceptation conserve le reçu sans remboursement réel. |
 
 ## 8. Évolutions futures
 
@@ -97,7 +116,7 @@ Les fonctionnalités suivantes sont volontairement reportées :
 - Remboursements financiers réels.
 - Gestion des expéditions par coopérative.
 - Traçabilité de l'origine des produits artisanaux.
-- Tarification professionnelle et multidevise.
+- Sélection automatique du tarif professionnel et gestion multidevise.
 
 Ces évolutions ne doivent pas compromettre la simplicité ni la compatibilité du modèle objet actuel.
 
@@ -105,4 +124,4 @@ Ces évolutions ne doivent pas compromettre la simplicité ni la compatibilité 
 
 Chaque invariant doit être associé à des scénarios de test pertinents. Une règle métier n'est considérée comme validée qu'après vérification de son implémentation.
 
-**État :** proposition de conception à valider par les tests du TP2.
+Voir la [matrice de traçabilité](strategie_tests.md) pour les scénarios vérifiés au TP3.

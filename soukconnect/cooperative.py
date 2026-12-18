@@ -49,7 +49,7 @@ class Cooperative:
     def valeur_stock(self) -> Decimal:
         """Calcule la valeur commerciale du stock disponible."""
         return sum(
-            (article.prix * article.stock for article in self._produits),
+            (article.valeur_stock() for article in self._produits),
             Decimal("0"),
         )
 

@@ -2,7 +2,8 @@
 
 ## Architecture du domaine métier
 
-Version 0.2 — Modèle révisé après audit architectural.
+TP3 — Vue d’ensemble. Les [diagrammes détaillés](hierarchie.md) précisent les contrats et les réalisations structurelles.
+
 ```mermaid
 classDiagram
     direction LR
@@ -17,16 +18,28 @@ classDiagram
         }
 
         class Produit {
+            <<abstract>>
             -str sku
             -str nom
             -Decimal prix
-            -int stock
+            +Decimal poids_kg
+            +delai_livraison_jours() int*
+            +valeur_stock() Decimal
             -Cooperative cooperative
             +reserver(quantite) void
             +liberer(quantite) void
-            +reapprovisionner(quantite) void
             +est_disponible(quantite) bool
             +verifier_disponibilite(quantite) void
+        }
+        class ProduitEnStock {
+            +int stock
+            +reapprovisionner(quantite) void
+        }
+        class ProduitSurMesure {
+            -int _delai_fabrication_jours
+        }
+        class ProduitNumerique {
+            +delai_livraison_jours() int
         }
     }
 
@@ -35,7 +48,6 @@ classDiagram
             -str nom
             -str email
             -str ville
-            -bool professionnel
             +est_pro() bool
         }
 
@@ -68,8 +80,10 @@ classDiagram
             -tuple lignes
             -list historique
             -Decimal frais_livraison_figes
-            +depuis_panier(panier) Commande$
-            +payer() void
+            +depuis_panier(panier, remise) Commande
+            +poids_kg() Decimal
+            +delai_livraison_jours() int
+            +payer(moyen) RecuPaiement
             +expedier() void
             +livrer() void
             +annuler() void
@@ -97,6 +111,33 @@ classDiagram
         }
     }
 
+    class MoyenPaiement {
+        <<abstract>>
+        +payer(montant) RecuPaiement*
+    }
+    class PolitiqueRemise {
+        <<Protocol>>
+        +appliquer(montant) Decimal
+    }
+    class PasserelleBancaire {
+        <<Protocol>>
+        +debiter(jeton, montant) str
+    }
+    Produit <|-- ProduitEnStock
+    Produit <|-- ProduitSurMesure
+    Produit <|-- ProduitNumerique
+    MoyenPaiement <|-- PaiementCarte
+    MoyenPaiement <|-- PaiementMobile
+    MoyenPaiement <|-- PaiementLivraison
+    MoyenPaiement <|-- PaiementVirement
+    PaiementCarte --> PasserelleBancaire
+    PasserelleBancaire <|.. PasserelleSimulee
+    PolitiqueRemise <|.. RemisePro
+    PolitiqueRemise <|.. RemiseRamadan
+    PolitiqueRemise <|.. SansRemise
+    Commande ..> PolitiqueRemise : création
+    Commande ..> MoyenPaiement : paiement
+    Commande --> "0..1" RecuPaiement : conserve
     Cooperative "0..1" o-- "0..*" Produit : publie
     Client "1" -- "0..*" Panier : possede
     Panier "1" *-- "0..*" LignePanier : contient
