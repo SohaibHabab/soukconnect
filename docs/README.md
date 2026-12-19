@@ -14,7 +14,11 @@
 - [Structures linéaires, historique et indexation](conception/structures_lineaires.md)
 - [Prédictions, mesures et analyse des résultats](mesures/predictions_tp4.md)
 
+## TP5
+
+- [Rapport de mesures](mesures/rapport_tp5.md) · [Données CSV](mesures/resultats_tp5.csv) · [Courbe](mesures/courbe_tp5.png)
+- [Catégories](../soukconnect/categories.py) · [Recherche par prix](../soukconnect/arbre_prix.py) · [Protocole de mesure](../mesures/bench_tp5.py)
+
 ## Documents prévus pour les prochains TP
 
-- `mesures/` : rapports de mesures de performance (TP5)
 - `architecture.md` : découpage et choix d'architecture (atelier A9, TP8)

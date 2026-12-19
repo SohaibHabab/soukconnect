@@ -1,6 +1,6 @@
 # SoukConnect — Stratégie de tests
 
-> TP3 et TP4 · Validation technique · 18 décembre 2026
+> TP3 à TP5 · Validation technique · 19 décembre 2026
 
 ## 1. Objectif
 
@@ -169,6 +169,16 @@ Les 16 cas officiels de `tests/test_structures_lineaires.py` sont conservés. Le
 
 Le [contrôle d’identité](structures_lineaires.md) a été ajouté en M05. Les sept nouveaux cas vérifient les effets sur le panier et les transferts. Trois scénarios vérifient aussi les ensembles privés après une erreur pour détecter un identifiant présent dans les deux piles.
 
+### TP5 — Arbres et complexité
+
+Les [34 cas officiels](../../tests/test_arbres.py) comprennent 8 cas sur les catégories, 6 sur l’arbre de prix et 20 comparaisons paramétrées avec le filtre linéaire. Une catégorie sans enfant a une hauteur de 0. Un arbre de prix vide a une hauteur de 0 et un arbre de prix limité à sa racine a une hauteur de 1.
+
+Les [6 cas supplémentaires](../../tests/test_categories_robustesse.py) contrôlent le renommage, la mise à jour des chemins, le refus d’un doublon sous un même parent et les noms invalides. Les homonymes restent autorisés sous des parents distincts.
+
+Deux limites guident l’utilisation. Il faut reconstruire l’index après un changement de prix. Les parcours récursifs des catégories dépendent de la limite de récursion de Python.
+
+Les [temps de recherche](../mesures/rapport_tp5.md) sont relevés séparément de Pytest. Pour une requête qui renvoie k produits, le parcours de l’arbre coûte O(h + k), où h est sa hauteur. La liste déjà triée avec `bisect` coûte O(log n + k), copie comprise. Le filtre parcourt n produits puis trie les k résultats, soit O(n + k log k) au pire.
+
 ## 6. Non-régression
 
 Les quatre tests du TP1 doivent continuer à passer pendant toute l'évolution de SoukConnect.
@@ -212,6 +222,8 @@ La couverture de code, SonarQube, les tests de sécurité, les tests de performa
 | TP4, M01 à M03 | 272 | 0 |
 | TP4, M04 | 287 | 0 |
 | TP4, M05 | 294 | 0 |
+| TP5, M03 | 328 | 0 |
+| TP5, M04 et M05 | 334 | 0 |
 
 La répartition pédagogique fournie attribue 82 cas au support (52 TP2 et 30 TP3) et 104 aux compléments historiques. Git permet d’identifier 41 cas dans les trois fichiers ajoutés par `6334bcd` (19 produit, 10 panier, 12 commande). L’attribution des 11 autres cas TP2 ne peut pas être établie par ce seul commit.
 
@@ -221,4 +233,4 @@ Au TP3, Pytest confirme indépendamment 186 cas antérieurs et 70 nouveaux. Les 
 Au TP4, la validation M04 du 18 décembre 2026 confirme les 272 cas antérieurs et les 15 nouveaux cas, soit 287 réussites sur 287. Ruff ne signale aucune erreur et 49 fichiers sont conformes au format. La démonstration conserve le total de 423,80 DH.
 
 
-M05 ajoute sept cas aux 287 précédents. Les 294 tests réussissent, dont 16 cas officiels TP4 et 22 cas de robustesse TP4.
+Au TP4, M05 ajoute sept cas aux 287 précédents. Les 294 tests réussissent, dont 16 cas officiels TP4 et 22 cas de robustesse TP4.
