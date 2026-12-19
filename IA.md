@@ -200,3 +200,61 @@ L'analyse critique, la vérification des invariants et les tests automatisés re
 - Codex a vérifié l’export M04 et ajouté sept cas de non-régression. Six reproduisaient le défaut avant correction et un confirmait la réutilisation permise après effacement. Dans Historique, deux ensembles de id(action) empêchent une seconde inscription avant mutation et suivent les transferts réussis. Les tests vérifient aussi la conservation des index en cas d’échec et les actions non hachables.
 - Codex a actualisé la documentation en conservant les prédictions assistées par ChatGPT et les mesures Windows initiales. Validation Windows : 287 cas antérieurs et 7 nouveaux, soit 294 réussites. Ruff sans erreur, 49 fichiers conformes et démonstration à 423,80 DH.
 - La protection est propre à chaque historique. Elle ne couvre ni la modification externe des actions ni leur partage entre historiques. L’audit distant et la création de la demande de fusion restent à effectuer après publication de la branche.
+
+## 2026-12-19 — TP5, M01 à M03 — Catégories et index des prix
+
+- L’étudiant rapporte que le professeur autorise l’assistance de l’IA au développement, y compris pour les exercices « À vous ». Le fichier Support-TP5-blocs-originaux.md était absent de Téléchargements. Codex a extrait et lu les 18 blocs TP5 directement dans saved_resource.html de l’archive locale du cours M114. Cette extraction reproduit aussi les 19 blocs du support TP4.
+- Codex a vérifié la base TP4 d254c75 (294 tests réussis), créé la branche feature/tp5-arbres et ajouté uniquement matplotlib>=3.9 aux dépendances directes. Matplotlib 3.11.2 a été installé dans .venv et pip check n’a signalé aucun conflit.
+- Codex a complété Categorie (blocs 4 à 6) avec contrôle des doublons après normalisation, parcours récursifs, parcours en largeur avec deque, valorisation polymorphe et calcul des effectifs en un passage pour l’affichage. Les parcours récursifs restent soumis à la limite de récursion de Python pour une hiérarchie exceptionnellement profonde.
+- Codex a complété ArbrePrix (blocs 9, 11 et 12) sans équilibrage automatique. L’insertion, la recherche infixe avec élagage, les extrêmes et la hauteur sont itératifs. Un changement de prix laisse l’ancienne clé dans l’index. Codex a reproduit ce décalage et vérifié que reconstruire l’arbre depuis les produits du catalogue rétablit la cohérence sans changer les contrats TP3.
+- Codex a repris les 139 lignes du bloc 7 et vérifié l’équivalence des arbres syntaxiques après formatage. Sous Windows avec Python 3.13.15, les 328 cas collectés ont réussi, dont les 34 nouveaux et leurs 20 comparaisons paramétrées. Ruff sans erreur, 53 fichiers conformes et démonstration à 423,80 DH.
+- Les contrôles temporaires ont couvert les catégories vides, les doublons, les liens et parcours, l’affichage du bloc 3, les trois familles de produits, les prix identiques, les bornes inclusives, l’identité des objets et les arbres de 4 000 niveaux dans les deux sens.
+- Codex a préparé le rapport du bloc 14 en adaptant uniquement l’identité, la date et la machine. Aucune prédiction proposée ou remplie et aucun benchmark lancé. L’étudiant doit relire le diff avant tout commit et enregistrer ses prédictions avant les mesures. Toute aide aux réponses devra être signalée dans ce journal et dans le rapport.
+
+## 2026-12-19 — TP5, M04 — Renommage des catégories
+
+- La mission rapporte un audit de M03 par ChatGPT sous Linux. Codex a vérifié sous Windows que le diff local correspondait à l’empreinte auditée. Les résultats ci-dessous proviennent des exécutions Windows.
+- Le correctif proposé en annexe protège l’unicité des noms sous un même parent. Codex a reproduit le défaut de M03 en renommant « Décoration » en « Terroir » alors que « Terroir » existait déjà sous « Catalogue ». Les deux enfants portaient alors le même nom et la recherche par nom ne distinguait plus le second.
+- Codex a vérifié l’empreinte du correctif et son application avec git apply --check. Avec les seuls tests de l’annexe, cinq cas échouaient et un réussissait. Codex a ensuite appliqué le code fourni sans adaptation. La propriété nom normalise et vérifie la valeur avant affectation, en ignorant la catégorie elle-même. Un refus préserve le nom et les liens existants. Deux parents distincts peuvent avoir des enfants homonymes.
+- Sous Windows avec Python 3.13.15, les six cas de renommage et les 34 cas officiels inchangés ont réussi. La suite complète compte 334 réussites sur 334. Ruff sans erreur, 54 fichiers conformes et démonstration à 423,80 DH. Aucun changement de l’ABR. Aucune prédiction proposée ni mesure lancée par Codex.
+
+## 2026-12-19 — TP5, M05 — Mesures et interprétation
+
+- L’étudiant indique que ChatGPT a effectué une relecture de cohérence des prédictions après leur rédaction. Codex a relu les quatre lignes enregistrées avant les mesures et conservé toute la section 1 à l’octet près, y compris les valeurs qui s’écartent des mesures.
+- À la demande de l’étudiant, Codex a extrait le bloc 15 des 18 blocs de la section v-tp5 dans saved_resource.html de l’archive locale du professeur. Les empreintes SHA-256 du script (164 lignes) et du bloc 7 (139 lignes) correspondent à celles de la mission M05 après normalisation LF. Aucune adaptation du protocole.
+- Codex a lancé une seule fois `python -m mesures.bench_tp5` sans option sous Windows avec Python 3.13.15 de .venv. Il a contrôlé les colonnes, les trois tailles, les hauteurs, les temps par requête et la courbe. Voici la sortie intégrale de cette exécution.
+
+```text
+        n |    h |   linéaire |     arbre |    bisect   (ms/requête)
+     1000 |   23 |     0.1924 |    0.0049 |    0.0010
+    10000 |   30 |     1.5909 |    0.0054 |    0.0015
+   100000 |   39 |    17.7903 |    0.0047 |    0.0017
+
+Arbre dégénéré (prix insérés dans l'ordre croissant) :
+  n =  1000 : hauteur  1000, construction en     88.2 ms
+  n =  2000 : hauteur  2000, construction en    335.4 ms
+  n =  4000 : hauteur  4000, construction en   2329.7 ms
+Courbe enregistrée : docs\mesures\courbe_tp5.png
+```
+
+- Codex a rédigé les sections 2 et 3. Les rapports de recherche calculés à partir du CSV avant arrondi d’affichage sont de 92,46 pour le filtre, 0,95 pour l’arbre et 1,69 pour bisect. Les deux rapports de construction sur prix croissants, calcul de hauteur inclus, sont de 3,80 et 6,95 d’après le terminal. Aucune division impossible. Une exécution ne permet pas d’attribuer le dernier écart à une cause certaine. L’écran de 100 à 300 DH reste à tester séparément.
+- Codex a contrôlé un rendu Markdown local au format A4 avec sa courbe. La commande d’ouverture du rapport dans VS Code a réussi, mais l’erreur Windows 1920 a empêché le contrôle direct de son aperçu. Les 334 tests ont réussi, Ruff ne signale aucune erreur, 55 fichiers sont conformes et la démonstration affiche 423,80 DH. L’interprétation et les exports restent à relire avant toute validation humaine.
+
+## 2026-12-19 — TP5, revue indépendante de M05
+
+- ChatGPT a vérifié les empreintes du diff et du ZIP, les dix fichiers après normalisation des fins de ligne et les blocs officiels 7 et 15. Sur une copie du TP4 d254c75 sous Linux, les 334 tests passent avec Python 3.12.16 et 3.13.5. Ruff valide 55 fichiers. Le tracé produit avec le CSV et Matplotlib 3.11.2 donne les mêmes pixels que le PNG transmis.
+- ChatGPT a proposé une mise à jour documentaire et une précision de l’interprétation. Les chronométrages Windows et les quatre prédictions sont conservés. Les données ont été régénérées séparément sous Linux sans chronométrage, avec Random(n), les produits puis les 20 fourchettes du script officiel. Les trois méthodes ont renvoyé les mêmes objets dans le même ordre pour les 60 requêtes et les trois requêtes de 100 à 300 DH.
+- Pour n égal à 1 000, 10 000 et 100 000, le comptage des deux comparaisons aux bornes dans ArbrePrix.rechercher_intervalle donne 688, 721 et 682 évaluations sur 20 requêtes, soit 34,4, 36,05 et 34,1 par requête. Les fourchettes ont renvoyé en moyenne 9,95, 9,65 et 10,3 produits. La plage de 100 à 300 DH en a renvoyé 223, 2 192 et 22 596. Ces comptages décrivent les données simulées. Ils ne mesurent ni le temps de cette plage ni le coût du cache.
+
+## 2026-12-19 — TP5, M06 — Vérifications de Codex sous Windows
+
+- Après contrôle des exports M05, Codex a reproduit sous Windows avec Python 3.13.15 les comptages de l’audit Linux de ChatGPT. Les trois méthodes renvoient les mêmes objets dans le même ordre pour les 63 requêtes. Ces vérifications sans chronométrage ne déterminent ni le temps de la plage de 100 à 300 DH ni l’effet du cache.
+- Codex a vérifié puis appliqué l’annexe B aux cinq documents. L’analyse distingue la hauteur de l’arbre des comparaisons par requête. Les prédictions, les mesures Windows, le CSV, la courbe, le script et les tests officiels restent inchangés. Les 30 références relatives et le rendu local A4 du rapport ont été vérifiés.
+- Les 334 tests passent, dont les 34 cas officiels TP5. Ruff valide 55 fichiers sans erreur, la démonstration affiche 423,80 DH et `git diff --check` est conforme. Le TP5 attend sa revue avant commit.
+
+## 2026-12-19 — TP5, M07-B — Éviter de compter deux fois le même stock
+
+- Après la publication de la PR #6, ChatGPT a relu le code et le rapport de mesures. Pour 10 flacons à 149,90 DH, ajouter deux fois la même référence faisait passer la valeur du stock de 1 499,00 à 2 998,00 DH. La demande était de sécuriser cet ajout et de fournir à Codex un correctif vérifié.
+- Le projet retient un classement unique par SKU dans chaque arbre. Cette règle complète les tests officiels du TP5. Un ensemble de SKU partagé par les catégories d’une même racine permet de refuser un doublon avant modification. Un contrôle limité à la catégorie laisserait passer un doublon entre branches. Deux arbres indépendants peuvent réutiliser le même SKU.
+- ChatGPT a préparé le correctif et six tests supplémentaires sur une copie de `9cce361` sous Linux. Avant correction, cinq nouveaux cas échouaient et un réussissait. Après correction, les 340 cas passent avec Python 3.12 et 3.13, dont les 34 cas officiels TP5. Ruff valide 55 fichiers et la démonstration affiche 423,80 DH. Le benchmark n’a pas été relancé.
+- La mission transmise à Codex demande d’appliquer ce correctif sans le réécrire et de contrôler les six fichiers sous Windows avant publication. Les résultats ci-dessus proviennent de la vérification Linux.

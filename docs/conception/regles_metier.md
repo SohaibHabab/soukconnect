@@ -1,6 +1,6 @@
 # SoukConnect — Règles métier
 
-> TP3 et TP4 · Catalogue et transactions
+> TP3 à TP5 · Catalogue et transactions
 
 ## 1. Principes fondamentaux
 
@@ -120,6 +120,12 @@ Chaque objet protège ses propres invariants. Toute opération métier refusée 
 | RM-CAT-001 | Refuser tout ajout en double sans modifier les index. Un retrait met à jour les deux index et supprime une liste secondaire devenue vide. |
 | RM-CAT-002 | Regrouper les produits par nom de coopérative, homonymes compris. Retourner une copie de la liste dans l’ordre d’ajout. |
 
+## Catégories du TP5
+
+| Identifiant | Règle métier |
+|---|---|
+| RM-ARB-001 | Un SKU ne peut être classé qu’une fois dans un arbre de catégories. Un nouvel ajout du même SKU lève `ValueError` sans modifier le classement ni la valeur du stock. Deux racines indépendantes peuvent utiliser le même SKU. |
+
 ## 8. Évolutions futures
 
 Les fonctionnalités suivantes sont volontairement reportées :
@@ -138,4 +144,4 @@ Ces évolutions ne doivent pas compromettre la simplicité ni la compatibilité 
 
 Chaque invariant doit être associé à des scénarios de test pertinents. Une règle métier n'est considérée comme validée qu'après vérification de son implémentation.
 
-Voir la [matrice de traçabilité](strategie_tests.md) pour les scénarios vérifiés aux TP3 et TP4.
+Voir la [matrice de traçabilité](strategie_tests.md) pour les scénarios vérifiés du TP3 au TP5.

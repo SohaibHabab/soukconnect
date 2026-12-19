@@ -17,11 +17,13 @@ Une coopérative publie des produits en stock, sur mesure ou numériques. Le pan
 
 Le TP4 ajoute l’annulation et le rétablissement dans le panier, une file de préparation des commandes acceptées et un catalogue indexé par SKU et nom de coopérative. Chaque historique refuse la réinscription d’une action encore présente dans l’une de ses deux piles. Pour rejouer une action annulée, utiliser `retablir()`. Voir les [structures linéaires](docs/conception/structures_lineaires.md) et le [rapport de mesures](docs/mesures/predictions_tp4.md).
 
+Le TP5 organise les catégories en arbre et permet de rechercher des produits dans une fourchette de prix, bornes incluses. Le [rapport de mesures](docs/mesures/rapport_tp5.md) compare le filtre linéaire, l’arbre binaire de recherche et une liste triée avec `bisect`.
+
 Consulter la [documentation technique](docs/README.md) et le [journal IA](IA.md).
 
 ## Installer le projet
 
-Python 3.12 minimum. Le TP4 a été vérifié sous Python 3.13.15.
+Python 3.12 minimum. Le TP5 a été vérifié sous Windows avec Python 3.13.15 et sous Linux avec Python 3.12.16 et 3.13.5.
 
 ```powershell
 git clone https://github.com/SohaibHabab/soukconnect.git
@@ -41,9 +43,12 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
-La suite de 294 tests comprend les 256 tests du TP3, les 16 tests officiels TP4 et 22 tests de robustesse TP4. Voir la [répartition des cas](docs/conception/strategie_tests.md).
+Les 340 tests comprennent les 294 cas du TP4, les 34 cas officiels du TP5 et 12 cas sur les catégories (6 sur le renommage et 6 sur les SKU). Voir la [répartition des cas](docs/conception/strategie_tests.md).
 
-Pour reproduire les mesures depuis la racine, lancer `python -m mesures.mesure_tp4`. Les temps varient selon la machine.
+Les mesures se lancent depuis la racine du dépôt. Les temps dépendent de la machine.
+
+- TP4 · `python -m mesures.mesure_tp4`
+- TP5 · `python -m mesures.bench_tp5`. Chaque exécution remplace le [CSV](docs/mesures/resultats_tp5.csv) et la [courbe](docs/mesures/courbe_tp5.png). Utiliser une copie de travail distincte pour conserver les mesures du rapport.
 
 ## Structure du dépôt
 
@@ -52,7 +57,7 @@ soukconnect/   code de l'application (paquet Python)
 tests/         tests automatisés (pytest)
 web/           pages web (ateliers A1 à A3, interface du TP8)
 docs/          conception, mesures, documentation
-mesures/       scripts de mesure de performance du TP4
+mesures/       scripts de mesure des TP4 et TP5
 IA.md          journal d'utilisation de l'IA
 ```
 
@@ -61,8 +66,8 @@ IA.md          journal d'utilisation de l'IA
 - [x] TP1 · Environnement et Git
 - [x] TP2 · Modèle objet
 - [x] TP3 · Héritage et interfaces — livré sous le tag `tp3`
-- [ ] TP4 · Structures linéaires — implémentation terminée, livraison en préparation
-- [ ] TP5 · Arbres et complexité
+- [x] TP4 · Structures linéaires — livré sous le tag `tp4`
+- [ ] TP5 · Arbres et complexité — code et mesures prêts pour la revue
 - [ ] TP6 · Tests et qualité
 - [ ] TP7 · Travail collaboratif
 - [ ] TP8 · API web et volet IA
