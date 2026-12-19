@@ -43,7 +43,7 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
-Les 334 tests comprennent les 294 cas du TP4, les 34 cas officiels du TP5 et 6 cas de renommage de catégories. Voir la [répartition des cas](docs/conception/strategie_tests.md).
+Les 340 tests comprennent les 294 cas du TP4, les 34 cas officiels du TP5 et 12 cas sur les catégories (6 sur le renommage et 6 sur les SKU). Voir la [répartition des cas](docs/conception/strategie_tests.md).
 
 Les mesures se lancent depuis la racine du dépôt. Les temps dépendent de la machine.
 

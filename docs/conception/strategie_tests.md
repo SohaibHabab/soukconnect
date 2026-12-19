@@ -173,7 +173,10 @@ Le [contrôle d’identité](structures_lineaires.md) a été ajouté en M05. Le
 
 Les [34 cas officiels](../../tests/test_arbres.py) comprennent 8 cas sur les catégories, 6 sur l’arbre de prix et 20 comparaisons paramétrées avec le filtre linéaire. Une catégorie sans enfant a une hauteur de 0. Un arbre de prix vide a une hauteur de 0 et un arbre de prix limité à sa racine a une hauteur de 1.
 
-Les [6 cas supplémentaires](../../tests/test_categories_robustesse.py) contrôlent le renommage, la mise à jour des chemins, le refus d’un doublon sous un même parent et les noms invalides. Les homonymes restent autorisés sous des parents distincts.
+Les [12 cas supplémentaires](../../tests/test_categories_robustesse.py) couvrent deux règles.
+
+- Six cas vérifient le renommage, la mise à jour des chemins, le refus des doublons entre catégories voisines et les noms invalides. Deux parents distincts peuvent avoir des enfants homonymes.
+- Six cas vérifient [RM-ARB-001](regles_metier.md#catégories-du-tp5). Le refus d’un SKU déjà classé préserve le stock, y compris entre deux branches ou avec un autre objet de même SKU. Chaque arbre possède son propre ensemble de SKU. La vérification coûte O(1) en moyenne et l’ensemble occupe O(p) pour p produits classés.
 
 Deux limites guident l’utilisation. Il faut reconstruire l’index après un changement de prix. Les parcours récursifs des catégories dépendent de la limite de récursion de Python.
 
@@ -223,7 +226,8 @@ La couverture de code, SonarQube, les tests de sécurité, les tests de performa
 | TP4, M04 | 287 | 0 |
 | TP4, M05 | 294 | 0 |
 | TP5, M03 | 328 | 0 |
-| TP5, M04 et M05 | 334 | 0 |
+| TP5, M04 à M07 | 334 | 0 |
+| TP5, M07-B | 340 | 0 |
 
 La répartition pédagogique fournie attribue 82 cas au support (52 TP2 et 30 TP3) et 104 aux compléments historiques. Git permet d’identifier 41 cas dans les trois fichiers ajoutés par `6334bcd` (19 produit, 10 panier, 12 commande). L’attribution des 11 autres cas TP2 ne peut pas être établie par ce seul commit.
 

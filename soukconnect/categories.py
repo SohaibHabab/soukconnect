@@ -13,6 +13,7 @@ SEPARATEUR = " › "
 class Categorie:
     """Un nœud de l'arbre : des sous-catégories (enfants) et des produits.
 
+    Chaque SKU ne peut figurer que dans une catégorie de l'arbre.
     Une hiérarchie exceptionnellement profonde peut dépasser la limite de
     récursion de Python lors des parcours en profondeur.
     """
@@ -22,6 +23,7 @@ class Categorie:
         self.nom = nom
         self._enfants: list[Categorie] = []
         self._produits: list[Produit] = []
+        self._skus_arbre: set[str] = set()
 
     @property
     def nom(self) -> str:
@@ -45,11 +47,18 @@ class Categorie:
         enfant = Categorie(nom)
         self._verifier_nom_libre(enfant.nom)
         enfant._parent = self
+        # Toutes les branches d'une même racine partagent cet ensemble.
+        enfant._skus_arbre = self._skus_arbre
         self._enfants.append(enfant)
         return enfant
 
     def ajouter_produit(self, produit: Produit) -> None:
+        """Refuse un SKU déjà classé pour éviter de compter son stock deux fois."""
+        sku = produit.sku
+        if sku in self._skus_arbre:
+            raise ValueError(f"Le SKU {sku} est déjà classé dans cet arbre")
         self._produits.append(produit)
+        self._skus_arbre.add(sku)
 
     @property
     def parent(self) -> Categorie | None:
