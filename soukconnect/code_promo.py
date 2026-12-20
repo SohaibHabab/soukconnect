@@ -44,3 +44,15 @@ class CodePromo:
         if sous_total < self.montant_minimum:
             raise CodePromoInvalide("Le montant minimum du panier n’est pas atteint")
         return arrondir(sous_total * self.pourcentage / 100)
+
+
+@dataclass(frozen=True)
+class RemiseCodePromo:
+    """Adapte un code promotionnel au contrat PolitiqueRemise."""
+
+    code: CodePromo
+    aujourd_hui: date
+
+    def appliquer(self, montant: Decimal) -> Decimal:
+        """Renvoie le sous-total net après déduction de la remise arrondie."""
+        return montant - self.code.remise(montant, self.aujourd_hui)
