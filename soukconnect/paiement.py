@@ -59,7 +59,7 @@ def numero_carte_valide(numero: str) -> bool:
     if not isinstance(numero, str):
         return False
     chiffres = numero.replace(" ", "")
-    if not re.fullmatch(r"[0-9]{13,19}", chiffres):
+    if not re.fullmatch(r"\d{13,19}", chiffres, flags=re.ASCII):
         return False
     somme = 0
     for position, chiffre in enumerate(reversed(chiffres)):
@@ -118,7 +118,7 @@ class PaiementMobile(MoyenPaiement):
 
     def __init__(self, telephone: str) -> None:
         numero = telephone.replace(" ", "") if isinstance(telephone, str) else ""
-        if not re.fullmatch(r"0[67][0-9]{8}", numero):
+        if not re.fullmatch(r"0[67]\d{8}", numero, flags=re.ASCII):
             raise ValueError("Numéro de téléphone mobile invalide")
         self._telephone = numero
 

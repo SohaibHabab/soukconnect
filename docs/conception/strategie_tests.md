@@ -1,6 +1,6 @@
 # SoukConnect — Stratégie de tests
 
-> TP3 à TP5 · Validation technique · 19 décembre 2026
+> TP3 à TP6 · Validation technique · 20 décembre 2026
 
 ## 1. Objectif
 
@@ -182,6 +182,21 @@ Deux limites guident l’utilisation. Il faut reconstruire l’index après un c
 
 Les [temps de recherche](../mesures/rapport_tp5.md) sont relevés séparément de Pytest. Pour une requête qui renvoie k produits, le parcours de l’arbre coûte O(h + k), où h est sa hauteur. La liste déjà triée avec `bisect` coûte O(log n + k), copie comprise. Le filtre parcourt n produits puis trie les k résultats, soit O(n + k log k) au pire.
 
+### TP6 Tests et qualité
+
+| Fichier | Cas | Comportement vérifié |
+|---|---:|---|
+| [Panier](../../tests/test_panier.py) | 10 historiques | Les scénarios utilisent les [fixtures partagées](../../tests/conftest.py) et conservent leurs préconditions de stock. |
+| [Doublures](../../tests/test_doublures.py) | 6 nouveaux | Parcours complet, débit unique du bon montant, refus sans encaissement et trois positions par rapport au plafond. |
+| [Kata](../../tests/test_code_promo.py) | 14 nouveaux | Calcul de la remise, arrondi, normalisation, refus, expiration, minimum et intégration à la commande. |
+| [Robustesse](../../tests/test_code_promo_robustesse.py) | 17 nouveaux | Bornes, immuabilité, types, montants invalides et préservation du panier et du stock lors d’un refus. |
+
+Les huit fixtures fournissent les objets de départ. Pour les paiements, la passerelle simulée exécute un scénario complet en mémoire (fake). Le mock vérifie un appel unique à `debiter` pour 519,80 DH. Le stub impose un refus et le test vérifie que la commande reste en attente sans reçu. Ces vérifications ont renforcé les assertions sans faire varier la couverture initiale de 97,38 % sous Windows.
+
+Le kata a suivi neuf tours assistés, consignés dans le [journal IA](../../IA.md). Le test du dernier jour de validité passait déjà lors de son ajout. À 10 % sur 149,95 DH, `CodePromo.remise` renvoie 15,00 DH après arrondi. La politique `RemiseCodePromo.appliquer` déduit cette somme et renvoie 134,95 DH. La date est passée explicitement pour que le test reste reproductible.
+
+La vérification des numéros construit deux commandes distinctes. Un essai temporaire avec un numéro répété a provoqué l’échec attendu avant et après la reformulation de l’assertion signalée par `python:S5863`.
+
 ## 6. Non-régression
 
 Les quatre tests du TP1 doivent continuer à passer pendant toute l'évolution de SoukConnect.
@@ -208,9 +223,17 @@ ruff format --check .
 
 Le support TP2 annonçait 52 tests. Les résultats ci-dessous incluent les compléments du projet.
 
-## 9. Évolutions futures
+## 9. Couverture et intégration continue
 
-La couverture de code, SonarQube, les tests de sécurité, les tests de performance et la validation automatisée par intégration continue seront introduits progressivement selon les exigences des prochains TP.
+Le [workflow](../../.github/workflows/ci.yml) exécute Ruff et Pytest pour les pull requests et les push sur `main`. Le [seuil de 80 %](../../pyproject.toml) s’applique à la couverture combinée des lignes et des branches du paquet `soukconnect`. Avec Python 3.13.15 sous Windows, la suite couvre 1 003 instructions sur 1 024 et 208 branches sur 218, soit 1 211 éléments sur 1 242 (97,50 %). Un chemin exécuté peut encore manquer d’assertions métier.
+
+Pour la PR interne #7, le job Python 3.15 a transmis `coverage.xml` à SonarQube Cloud. Le journal du [premier run](https://github.com/SohaibHabab/soukconnect/actions/runs/50641802610) confirme sa lecture par le capteur Cobertura. Le [Quality Gate](https://sonarcloud.io/dashboard?id=SohaibHabab_soukconnect&pullRequest=7) évalue le nouveau code de la PR. Les résultats de la branche principale se vérifient séparément.
+
+Les trois modules corrigés ont été réanalysés dans VS Code. Une constante partage le message de file vide entre trois exceptions. Les expressions régulières de carte, de mobile et de SKU utilisent `\d` avec `re.ASCII` pour limiter les chiffres à 0–9. Les quatre diagnostics initiaux ont disparu lors de cette réanalyse.
+
+### Suivi de Pillow
+
+Le 20 décembre 2026, [SonarQube Cloud](https://sonarcloud.io/dependency-risks/53a019f4-2909-4245-b726-0e009e0e2959?id=SohaibHabab_soukconnect&pullRequest=7) a signalé un risque faible, `CVE-2026-137940`, pour Pillow 13.0.0, installé indirectement par Matplotlib 3.11.2. Le [benchmark TP5](../../mesures/bench_tp5.py) utilise Matplotlib pour écrire une courbe PNG. Sonar n’a pas déterminé si le code affecté est accessible depuis le projet. L’alerte reste ouverte. À la disponibilité d’une version corrigée compatible, vérifier la version résolue, rejouer les tests et contrôler la nouvelle analyse.
 
 ## 10. État de validation
 
@@ -228,6 +251,10 @@ La couverture de code, SonarQube, les tests de sécurité, les tests de performa
 | TP5, M03 | 328 | 0 |
 | TP5, M04 à M07 | 334 | 0 |
 | TP5, M07-B | 340 | 0 |
+| TP6, fixtures et panier | 340 | 0 |
+| TP6, doublures | 346 | 0 |
+| TP6, kata officiel | 360 | 0 |
+| TP6, robustesse et CI de la PR #7 | 377 | 0 |
 
 La répartition pédagogique fournie attribue 82 cas au support (52 TP2 et 30 TP3) et 104 aux compléments historiques. Git permet d’identifier 41 cas dans les trois fichiers ajoutés par `6334bcd` (19 produit, 10 panier, 12 commande). L’attribution des 11 autres cas TP2 ne peut pas être établie par ce seul commit.
 

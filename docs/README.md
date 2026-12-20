@@ -19,6 +19,12 @@
 - [Rapport de mesures](mesures/rapport_tp5.md) · [Données CSV](mesures/resultats_tp5.csv) · [Courbe](mesures/courbe_tp5.png)
 - [Catégories](../soukconnect/categories.py) · [Recherche par prix](../soukconnect/arbre_prix.py) · [Protocole de mesure](../mesures/bench_tp5.py)
 
+## TP6
+
+- [Tests, couverture et analyse continue](conception/strategie_tests.md#tp6-tests-et-qualité)
+- [Codes promotionnels](../soukconnect/code_promo.py) · [Kata](../tests/test_code_promo.py) · [Cas complémentaires](../tests/test_code_promo_robustesse.py)
+- [Workflow GitHub Actions](../.github/workflows/ci.yml) · [Configuration SonarQube](../sonar-project.properties) · [Résultats de la PR #7](../README.md#qualité-du-tp6)
+
 ## Documents prévus pour les prochains TP
 
 - `architecture.md` : découpage et choix d'architecture (atelier A9, TP8)
