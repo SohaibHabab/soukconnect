@@ -11,3 +11,8 @@ AUJOURD_HUI = date(2026, 3, 15)
 # 1. Le cas le plus simple
 def test_remise_de_10_pourcent_sur_200_dh():
     assert CodePromo("BIENVENUE", 10).remise(Decimal("200"), AUJOURD_HUI) == Decimal("20.00")
+
+
+# 2. L'arrondi au centime
+def test_la_remise_est_arrondie_au_centime():
+    assert CodePromo("BIENVENUE", 10).remise(Decimal("149.95"), AUJOURD_HUI) == Decimal("15.00")
