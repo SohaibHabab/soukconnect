@@ -19,11 +19,13 @@ Le TP4 ajoute l’annulation et le rétablissement dans le panier, une file de p
 
 Le TP5 organise les catégories en arbre et permet de rechercher des produits dans une fourchette de prix, bornes incluses. Le [rapport de mesures](docs/mesures/rapport_tp5.md) compare le filtre linéaire, l’arbre binaire de recherche et une liste triée avec `bisect`.
 
+Le TP6 permet d’appliquer un code promotionnel à une commande. Par exemple, le code `BIENVENUE` à 10 % retire 29,98 DH d’un panier de 299,80 DH. Le sous-total après remise est de 269,82 DH. Le code reste valable le jour de son expiration.
+
 Consulter la [documentation technique](docs/README.md) et le [journal IA](IA.md).
 
 ## Installer le projet
 
-Python 3.12 minimum. Le TP5 a été vérifié sous Windows avec Python 3.13.15 et sous Linux avec Python 3.12.16 et 3.13.5.
+Python 3.12 minimum. Le TP6 a été vérifié sous Windows avec Python 3.13.15 et sur GitHub Actions sous Linux avec Python 3.12.16 et 3.15.3.
 
 ```powershell
 git clone https://github.com/SohaibHabab/soukconnect.git
@@ -43,7 +45,27 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
-Les 340 tests comprennent les 294 cas du TP4, les 34 cas officiels du TP5 et 12 cas sur les catégories (6 sur le renommage et 6 sur les SKU). Voir la [répartition des cas](docs/conception/strategie_tests.md).
+Les **377 tests** comprennent 340 cas du TP5, 6 cas de doublures et 31 cas sur les codes promotionnels. La [stratégie de tests](docs/conception/strategie_tests.md) détaille les scénarios et leurs limites.
+
+## Qualité du TP6
+
+Pour vérifier le seuil de 80 % sur les lignes et les branches combinées, lancer cette commande depuis la racine. Ouvrir ensuite `htmlcov/index.html` pour repérer les chemins non couverts.
+
+```powershell
+python -m pytest --cov --cov-report=term-missing --cov-report=html --cov-report=xml
+```
+
+Résultats de la [PR #7](https://github.com/SohaibHabab/soukconnect/pull/7) au commit [c7fe218](https://github.com/SohaibHabab/soukconnect/commit/c7fe2188c50221e08fd27b3e16f93bd1a563259b) du 20 décembre 2026.
+
+| Contrôle | Résultat | Périmètre |
+|---|---|---|
+| [GitHub Actions · Python 3.12](https://github.com/SohaibHabab/soukconnect/actions/runs/50641802610/job/156263436591) | 377 tests réussis, Ruff conforme, 97,50 % | Couverture globale Pytest |
+| [GitHub Actions · Python 3.15](https://github.com/SohaibHabab/soukconnect/actions/runs/50641802610/job/156263436381) | 377 tests réussis, Ruff conforme, 97,49 % | Couverture globale Pytest |
+| [SonarQube Cloud](https://sonarcloud.io/dashboard?id=SohaibHabab_soukconnect&pullRequest=7) | **Quality Gate réussi**, 100 % de couverture et 0 % de duplication | Nouveau code de la PR |
+
+Le [bilan SonarQube](https://github.com/SohaibHabab/soukconnect/pull/7#issuecomment-7889089281) indique zéro nouvelle anomalie de code, zéro point sensible de sécurité et un risque de dépendance de sévérité faible. Le [suivi de Pillow](docs/conception/strategie_tests.md#suivi-de-pillow) décrit la dépendance concernée.
+
+## Mesures
 
 Les mesures se lancent depuis la racine du dépôt. Les temps dépendent de la machine.
 
@@ -67,8 +89,8 @@ IA.md          journal d'utilisation de l'IA
 - [x] TP2 · Modèle objet
 - [x] TP3 · Héritage et interfaces — livré sous le tag `tp3`
 - [x] TP4 · Structures linéaires — livré sous le tag `tp4`
-- [ ] TP5 · Arbres et complexité — code et mesures prêts pour la revue
-- [ ] TP6 · Tests et qualité
+- [x] TP5 · Arbres et complexité — livré sous le tag [tp5](https://github.com/SohaibHabab/soukconnect/tree/tp5)
+- [ ] TP6 · Tests et qualité — [PR #7](https://github.com/SohaibHabab/soukconnect/pull/7) en revue
 - [ ] TP7 · Travail collaboratif
 - [ ] TP8 · API web et volet IA
 
