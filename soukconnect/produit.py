@@ -10,7 +10,7 @@ from soukconnect.cooperative import Cooperative
 from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
 from soukconnect.outils import arrondir, formater_prix
 
-MOTIF_SKU = re.compile(r"[A-Z]{3}-[0-9]{2,4}")
+MOTIF_SKU = re.compile(r"[A-Z]{3}-\d{2,4}", flags=re.ASCII)
 DELAI_EXPEDITION_JOURS = 3
 
 
