@@ -1,0 +1,13 @@
+"""Kata TDD du TP6 : tests écrits un par un, AVANT le code (rouge, vert, refactoring)."""
+
+from datetime import date
+from decimal import Decimal
+
+from soukconnect.code_promo import CodePromo
+
+AUJOURD_HUI = date(2026, 3, 15)
+
+
+# 1. Le cas le plus simple
+def test_remise_de_10_pourcent_sur_200_dh():
+    assert CodePromo("BIENVENUE", 10).remise(Decimal("200"), AUJOURD_HUI) == Decimal("20.00")
