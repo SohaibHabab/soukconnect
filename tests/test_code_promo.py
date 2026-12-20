@@ -30,3 +30,9 @@ def test_le_code_est_normalise_en_majuscules():
 def test_un_pourcentage_hors_limites_est_refuse(pourcentage):
     with pytest.raises(ValueError):
         CodePromo("PROMO", pourcentage)
+
+
+@pytest.mark.parametrize("code", ["AB", "PROMO-10!", "UN CODE", ""])
+def test_un_code_mal_forme_est_refuse(code):
+    with pytest.raises(ValueError):
+        CodePromo(code, 10)
