@@ -303,5 +303,10 @@ Courbe enregistrée : docs\mesures\courbe_tp5.png
 
 - Codex sous Windows a vérifié les 17 commits et publié la branche `feature/tp6-tests-qualite` au commit `c7fe218`. Après accord de l’étudiant, ChatGPT a ouvert la [PR #7](https://github.com/SohaibHabab/soukconnect/pull/7) en brouillon avec le connecteur GitHub.
 - ChatGPT a vérifié les [deux jobs du premier run](https://github.com/SohaibHabab/soukconnect/actions/runs/50641802610). Chacun a réussi les 377 tests et les contrôles Ruff. Pytest a mesuré 97,50 % sous Python 3.12 et 97,49 % sous Python 3.15. Le scanner du second job a lu le XML de couverture.
-- Le [bilan SonarQube de la PR](https://github.com/SohaibHabab/soukconnect/pull/7#issuecomment-7889089281) confirme le Quality Gate, 100 % de couverture du nouveau code, 0 % de duplication, aucune nouvelle anomalie et aucun point sensible de sécurité. ChatGPT a consulté séparément l’alerte faible sur Pillow 13.0.0, dépendance de Matplotlib. Elle reste ouverte.
+- Le [bilan SonarQube de la PR](https://sonarcloud.io/dashboard?id=SohaibHabab_soukconnect&pullRequest=7) confirme le Quality Gate, 100 % de couverture du nouveau code, 0 % de duplication, aucune nouvelle anomalie et aucun point sensible de sécurité. ChatGPT a consulté séparément l’alerte faible sur Pillow 13.0.0, dépendance de Matplotlib. Elle reste ouverte.
 - ChatGPT a préparé le correctif documentaire du README, de l’index, de la stratégie de tests et de cette entrée. Les résultats cités concernent la révision initiale de la PR. Toute nouvelle révision nécessite ses propres contrôles. La vérification de `python:S5863` sur `main` reste à faire après fusion.
+
+## 2026-12-20 — TP6, M07-C — Capture et liens SonarQube
+
+- ChatGPT a vérifié les journaux du [run de la révision 8507c8f](https://github.com/SohaibHabab/soukconnect/actions/runs/50667165303). Les 377 tests passent sous Python 3.12 et 3.15, avec respectivement 97,50 % et 97,49 % de couverture globale. Le scanner a lu le rapport XML sous Python 3.15.
+- ChatGPT a ajouté au README une capture du tableau de bord de la PR #7. Le robot SonarQube a remplacé son premier commentaire après la réanalyse. Les deux liens vers ce commentaire dans le README et le journal renvoient désormais au tableau de bord de la PR.

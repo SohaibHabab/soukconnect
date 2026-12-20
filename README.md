@@ -63,7 +63,13 @@ Résultats de la [PR #7](https://github.com/SohaibHabab/soukconnect/pull/7) au c
 | [GitHub Actions · Python 3.15](https://github.com/SohaibHabab/soukconnect/actions/runs/50641802610/job/156263436381) | 377 tests réussis, Ruff conforme, 97,49 % | Couverture globale Pytest |
 | [SonarQube Cloud](https://sonarcloud.io/dashboard?id=SohaibHabab_soukconnect&pullRequest=7) | **Quality Gate réussi**, 100 % de couverture et 0 % de duplication | Nouveau code de la PR |
 
-Le [bilan SonarQube](https://github.com/SohaibHabab/soukconnect/pull/7#issuecomment-7889089281) indique zéro nouvelle anomalie de code, zéro point sensible de sécurité et un risque de dépendance de sévérité faible. Le [suivi de Pillow](docs/conception/strategie_tests.md#suivi-de-pillow) décrit la dépendance concernée.
+Le [bilan SonarQube](https://sonarcloud.io/dashboard?id=SohaibHabab_soukconnect&pullRequest=7) indique zéro nouvelle anomalie de code, zéro point sensible de sécurité et un risque de dépendance de sévérité faible. Le [suivi de Pillow](docs/conception/strategie_tests.md#suivi-de-pillow) décrit la dépendance concernée.
+
+### Tableau de bord SonarQube de la PR #7
+
+[![Quality Gate réussi sur le nouveau code de la PR #7, couverture de 100 % et duplication de 0 %](docs/qualite/sonarqube-tp6-pr7.jpg)](https://sonarcloud.io/dashboard?id=SohaibHabab_soukconnect&pullRequest=7)
+
+Capture du 20 décembre 2026 pour la révision [8507c8f](https://github.com/SohaibHabab/soukconnect/commit/8507c8f40b82d49270b56e8bb1d6665584e6c43d). Les [deux jobs](https://github.com/SohaibHabab/soukconnect/actions/runs/50667165303) ont chacun exécuté les 377 tests avec succès.
 
 ## Mesures
 
