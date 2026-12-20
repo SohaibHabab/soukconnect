@@ -13,6 +13,10 @@ class CodePromo:
     pourcentage: int
 
     def __post_init__(self) -> None:
+        if isinstance(self.pourcentage, bool) or not isinstance(self.pourcentage, int):
+            raise TypeError("Le pourcentage doit être un entier")
+        if not 1 <= self.pourcentage <= 50:
+            raise ValueError("Le pourcentage doit être compris entre 1 et 50")
         object.__setattr__(self, "code", self.code.strip().upper())
 
     def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
