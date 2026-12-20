@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.15"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Installer les dépendances
+        run: python -m pip install -r requirements.txt
+      - name: Lint et formatage
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+      - name: Tests et couverture
+        run: |
+          python -m pytest --cov --cov-report=xml --cov-report=term
+          test -s coverage.xml
+      - name: Analyse SonarQube Cloud
+        if: >-
+          matrix.python-version == '3.15' &&
+          github.actor != 'dependabot[bot]' &&
+          (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16  # v8
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
