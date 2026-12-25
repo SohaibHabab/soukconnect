@@ -310,3 +310,15 @@ Courbe enregistrée : docs\mesures\courbe_tp5.png
 
 - ChatGPT a vérifié les journaux du [run de la révision 8507c8f](https://github.com/SohaibHabab/soukconnect/actions/runs/50667165303). Les 377 tests passent sous Python 3.12 et 3.15, avec respectivement 97,50 % et 97,49 % de couverture globale. Le scanner a lu le rapport XML sous Python 3.15.
 - ChatGPT a ajouté au README une capture du tableau de bord de la PR #7. Le robot SonarQube a remplacé son premier commentaire après la réanalyse. Les deux liens vers ce commentaire dans le README et le journal renvoient désormais au tableau de bord de la PR.
+
+## 2026-12-25 — TP7, M01 et M02 — Préparation du sprint
+
+- ChatGPT a proposé l’objectif et le backlog de six stories (15 points). Le Product Owner doit encore les confirmer. Les deux revues humaines restent à organiser avec le professeur pour le travail individuel.
+- Codex a contrôlé les cinq empreintes SHA-256 des blocs 13 à 17 du professeur, repris le modèle de PR, la grille de revue et le bus d’événements, adapté le gabarit du sprint et ajouté les deux fonctions de normalisation à outils.py. Aucune story n’a été implémentée.
+- Sous Windows, Codex a obtenu 377 tests réussis avant et après, avec les mêmes identifiants. La couverture passe de 97,50 % à 96,28 % (seuil de 80 %). La suite historique ne sollicite pas encore le bus ni les deux nouvelles fonctions. Les quatre contrôles temporaires hors suite ont réussi. Ruff et le formatage sont conformes. La démonstration affiche 423,80 DH.
+
+## 2026-12-25 — TP7, M03 — Tests permanents du socle
+
+- Codex a ajouté cinq tests du bus d’événements et huit cas paramétrés pour le texte. Les implémentations du professeur et les 377 identifiants historiques sont inchangés.
+- Sous Windows avec Python 3.13.15, 377 tests réussissaient avant et 390 après. La couverture combinée passe de 96,28 % à 97,54 %, celle du bus de 0 % à 100 % et celle des outils de 80 % à 100 %. Ruff est conforme (66 fichiers formatés) et la démonstration donne 423,80 DH.
+- Les six stories restent à réaliser. Le Product Owner doit confirmer le backlog et les deux revues humaines restent à organiser.
