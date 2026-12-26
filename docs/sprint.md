@@ -8,7 +8,7 @@
 
 | US | Titre | Points | Développeur | Relecteur binôme | Relecteur croisé | Branche | PR | État |
 |---|---|---|---|---|---|---|---|---|
-| US-32 | Alerte de stock bas | 2 | Sohaib HABAB | À convenir | À désigner | feature/us-32-alerte-stock | À créer | À faire |
+| US-32 | Alerte de stock bas | 2 | Sohaib HABAB | À convenir | À désigner | feature/us-32-alerte-stock | À créer | En cours |
 | US-33 | Recherche par mots-clés | 3 | Sohaib HABAB | À convenir | À désigner | feature/us-33-recherche | À créer | À faire |
 | US-31 | Avis clients | 3 | Sohaib HABAB | À convenir | À désigner | feature/us-31-avis | À créer | À faire |
 | US-34 | Liste de favoris | 1 | Sohaib HABAB | À convenir | À désigner | feature/us-34-favoris | À créer | À faire |

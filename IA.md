@@ -322,3 +322,18 @@ Courbe enregistrée : docs\mesures\courbe_tp5.png
 - Codex a ajouté cinq tests du bus d’événements et huit cas paramétrés pour le texte. Les implémentations du professeur et les 377 identifiants historiques sont inchangés.
 - Sous Windows avec Python 3.13.15, 377 tests réussissaient avant et 390 après. La couverture combinée passe de 96,28 % à 97,54 %, celle du bus de 0 % à 100 % et celle des outils de 80 % à 100 %. Ruff est conforme (66 fichiers formatés) et la démonstration donne 423,80 DH.
 - Les six stories restent à réaliser. Le Product Owner doit confirmer le backlog et les deux revues humaines restent à organiser.
+
+## 2026-12-26 — TP7, M04 — US-32, alerte de stock bas
+
+- Les instructions préparées par ChatGPT demandent de traiter uniquement US-32 avec le patron Observer. Codex a extrait les trois tests d’acceptation du professeur de l’archive locale du TP7 et vérifié leur empreinte SHA-256 avant intégration. Les assertions sont inchangées.
+- Phase rouge sous Windows avec Python 3.13.15 — Pytest a interrompu la collecte avec le code 2. L’import de `soukconnect.alerte_stock` a levé `ModuleNotFoundError`. Aucun test n’a été exécuté à ce stade.
+- Codex a écrit l’observateur et les tests de robustesse. L’appelant publie `commande_payee` sur le bus existant. L’observateur vérifie le statut `PAYEE`, y compris en cas d’encaissement différé. Il lit le stock déjà réservé sans toucher aux lignes. Le second test officiel publie une commande en attente. Les tests supplémentaires contrôlent aussi le cas payé au seuil et au-dessus.
+- Choix de Codex — Le seuil est un entier strictement positif, hors booléens, avec 5 par défaut. Seuls les produits en stock rattachés à une coopérative peuvent donner lieu à une alerte, strictement sous le seuil. Chaque notification produit au plus une alerte par coopérative et SKU. Les alertes sont immuables et chaque observateur expose une copie de son historique.
+- Limites — Le stock est celui observé lors de la notification. Un franchissement historique du seuil ne peut pas être établi. Une nouvelle publication peut répéter une alerte. Le traitement en mémoire ne garantit ni concurrence ni idempotence distribuée.
+- Phase verte — Les 3 tests officiels et les 14 cas supplémentaires réussissent. Les 390 identifiants historiques sont conservés, soit 407 tests réussis. La couverture combinée passe de 97,54 % à 97,62 % (seuil de 80 %). Le module d’alerte couvre 31 instructions et 10 branches sur 10. Après correction d’une signature de test trop longue, Ruff valide les contrôles et le formatage de 69 fichiers. La démonstration affiche 423,80 DH. US-32 reste en cours, en attente d’audit.
+
+## 2026-12-26 — TP7, M04-B — Audit indépendant de l’US-32 par ChatGPT
+
+- D’après le compte rendu transmis par l’étudiant, ChatGPT a reconstruit sous Linux la base TP6 avec les apports de M03 et M04. Les empreintes SHA-256 du diff et du ZIP concordent avec celles annoncées. Leurs cinq fichiers correspondent après normalisation des fins de ligne. L’application du diff et son application inverse ont réussi.
+- L’audit a reproduit 407 tests réussis et 97,62 % de couverture globale. Il n’a relevé aucun défaut bloquant dans le périmètre testé. Ruff et l’accès direct à GitHub étaient indisponibles dans cet environnement. Cet audit technique ne vaut pas approbation humaine.
+- L’appelant publie explicitement `commande_payee`. L’observateur lit le stock au moment de la notification, sans pouvoir établir un franchissement historique du seuil. Des publications répétées peuvent produire plusieurs alertes.
