@@ -9,14 +9,13 @@ from enum import Enum
 
 from soukconnect.client import Client
 from soukconnect.exceptions import PanierVide, TransitionInterdite
+from soukconnect.livraison import FRAIS_LIVRAISON as FRAIS_LIVRAISON
+from soukconnect.livraison import LivraisonStandard, PolitiqueLivraison
 from soukconnect.outils import arrondir, formater_prix
 from soukconnect.paiement import MoyenPaiement, RecuPaiement
 from soukconnect.panier import Panier
 from soukconnect.produit import Produit, verifier_quantite
 from soukconnect.remise import PolitiqueRemise, SansRemise
-
-SEUIL_LIVRAISON_GRATUITE = Decimal("500")
-FRAIS_LIVRAISON = Decimal("35")
 
 
 class StatutCommande(Enum):
@@ -79,6 +78,7 @@ class Commande:
         client: Client,
         lignes: list[LigneCommande],
         remise: PolitiqueRemise | None = None,
+        livraison: PolitiqueLivraison | None = None,
     ) -> None:
         if not lignes:
             raise PanierVide("Une commande doit contenir au moins une ligne")
@@ -105,11 +105,9 @@ class Commande:
         self._delai_livraison_jours = max(
             ligne.produit.delai_livraison_jours() for ligne in self._lignes
         )
-        self._frais_livraison_figes = (
-            Decimal("0")
-            if self._poids_kg == 0 or net > SEUIL_LIVRAISON_GRATUITE
-            else FRAIS_LIVRAISON
-        )
+        self._livraison = LivraisonStandard() if livraison is None else livraison
+        self._frais_livraison_figes: Decimal | None = None
+        self.frais_livraison()
 
         self._reserver_stock()
         self._numero = f"SC-{next(self._numeros)}"
@@ -131,7 +129,12 @@ class Commande:
             raise
 
     @classmethod
-    def depuis_panier(cls, panier: Panier, remise: PolitiqueRemise | None = None) -> Commande:
+    def depuis_panier(
+        cls,
+        panier: Panier,
+        remise: PolitiqueRemise | None = None,
+        livraison: PolitiqueLivraison | None = None,
+    ) -> Commande:
         """Transforme un panier en commande de maniere coherente."""
 
         if panier.est_vide():
@@ -146,7 +149,7 @@ class Commande:
             for ligne in panier.lignes
         ]
 
-        commande = cls(panier.client, lignes, remise=remise)
+        commande = cls(panier.client, lignes, remise=remise, livraison=livraison)
 
         panier.vider()
 
@@ -187,6 +190,14 @@ class Commande:
         return self._delai_livraison_jours
 
     def frais_livraison(self) -> Decimal:
+        """Déléguer une seule fois à la création pour préserver le montant convenu."""
+        if self._frais_livraison_figes is None:
+            frais = self._livraison.frais(self)
+            if not isinstance(frais, Decimal):
+                raise TypeError("Les frais de livraison doivent être un Decimal")
+            if not frais.is_finite() or frais < 0 or arrondir(frais) != frais:
+                raise ValueError("Frais de livraison invalides")
+            self._frais_livraison_figes = frais
         return self._frais_livraison_figes
 
     def total(self) -> Decimal:
