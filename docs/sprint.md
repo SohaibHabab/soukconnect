@@ -12,7 +12,7 @@
 | US-33 | Recherche par mots-clés | 3 | Sohaib HABAB | À convenir | À désigner | feature/us-33-recherche | À créer | En cours |
 | US-31 | Avis clients | 3 | Sohaib HABAB | À convenir | À désigner | feature/us-31-avis | À créer | En cours |
 | US-34 | Liste de favoris | 1 | Sohaib HABAB | À convenir | À désigner | feature/us-34-favoris | À créer | En cours |
-| US-35 | Export des ventes d’une coopérative | 3 | Sohaib HABAB | À convenir | À désigner | feature/us-35-export-ventes | À créer | À faire |
+| US-35 | Export des ventes d’une coopérative | 3 | Sohaib HABAB | À convenir | À désigner | feature/us-35-export-ventes | À créer | En cours |
 | US-36 | Frais de livraison par ville | 3 | Sohaib HABAB | À convenir | À désigner | feature/us-36-livraison-ville | À créer | À faire |
 
 Estimation proposée de 15 points à confirmer par le Product Owner. Priorité aux US-32 et US-33 (5 points), reprises au TP8. Extension proposée aux US-31, US-34, US-35 et US-36 (10 points).
