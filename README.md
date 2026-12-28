@@ -105,7 +105,7 @@ flowchart TD
 
 ## Assistant documentaire
 
-Le chargement de production vérifie le dossier, les noms et les empreintes des [quatre FAQ](donnees/faq). Les titres délimitent les passages. La normalisation traite notamment casse et accents. La recherche pondère les termes par TF-IDF et classe les passages par similarité cosinus. La sélection par thème peut restituer deux passages. Les extraits sont cités avec leur fichier et leur titre. L’assistant s’abstient si les indices manquent ou si le score retenu est inférieur à 0,12. Le mode actif est extractif. GenerateurOllama est optionnel et désactivé par défaut. Aucun essai avec un modèle réel dans cette recette.
+Le chargement de production vérifie le dossier, les noms et les empreintes des [quatre FAQ](donnees/faq). Les titres délimitent les passages. La normalisation traite notamment casse et accents. La recherche pondère les termes par TF-IDF et classe les passages par similarité cosinus. La sélection par thème peut restituer deux passages. Les extraits sont cités avec leur fichier et leur titre. L’assistant s’abstient si les indices manquent ou si le score retenu est inférieur à 0,12. Le mode actif est extractif. GenerateurOllama est optionnel et désactivé par défaut. Il accepte uniquement HTTPS avec un port explicite pour localhost ou 127.0.0.1 ; la connexion se fait sur 127.0.0.1 avec validation du certificat et de son identité. Pour l’utiliser, configurer un service TLS local (par exemple un proxy local distinct du serveur Ollama HTTP) avec un certificat de confiance valable pour 127.0.0.1, puis renseigner son URL. Ollama standard sur le port 11434 ne fournit pas ce TLS ; en cas de HTTP refusé, de TLS indisponible, de certificat invalide ou d’erreur de transport, le repli extractif reste actif. Aucun essai avec un modèle réel ni un proxy TLS configuré dans cette recette.
 
 Sur les [14 questions de référence](donnees/eval_assistant.json), Hit@1, Hit@3 et fidélité documentaire atteignent chacun 14/14. Le [jeu M09](docs/conception/robustesse_assistant_m09.md) satisfait 98 critères sur 100 et 62 cas documentaires sur 65 sont complets. Ces critères propres au corpus ne mesurent pas la précision générale. C053, C054, V03, V04 et V12 restent des abstentions excessives.
 
@@ -118,7 +118,7 @@ python -m ruff format --check .
 python -m pip check
 ```
 
-Sous Windows avec Python 3.13.15, 903 tests permanents réussis, couverture combinée de 98,73 % pour un seuil de 80 %. Ruff et pip check conformes. Exécutions distinctes des blocs B12 (21/21), B17 (8/8), B18 (14/14) et des 15 cas de concurrence M07. La [CI](.github/workflows/ci.yml) cible Python 3.12 et 3.15 sous Ubuntu. CI distante TP8 et Quality Gate SonarCloud restent à obtenir.
+Sous Windows avec Python 3.13.15, 903 tests permanents réussis, couverture combinée de 98,73 % pour un seuil de 80 %. Ruff et pip check conformes. Exécutions distinctes des blocs B12 (21/21), B17 (8/8), B18 (14/14) et des 15 cas de concurrence M07. La [CI](.github/workflows/ci.yml) cible Python 3.12 et 3.15 sous Ubuntu. La [CI de référence TP8](https://github.com/SohaibHabab/soukconnect/actions/runs/52308959286) au commit b7abdd4 a réussi sur les deux versions Python. SonarCloud a signalé deux alertes (fiabilité C, sécurité B). La correction M11-C préparée sur une copie Linux porte la suite à 922 tests et conserve 98,73 % de couverture combinée, mais sa nouvelle CI et son Quality Gate restent à vérifier après publication autorisée.
 
 M10 est clos pédagogiquement avec réserves. Aucune authentification réelle, données en mémoire et verrou limité à une instance Etat dans un processus. Daybreak indisponible, avis de dépendances incomplets. Déploiement public déconseillé. Voir les [limites de sécurité](docs/conception/securite_tp8.md).
 
@@ -133,7 +133,7 @@ python -m mesures.evaluer_assistant
 python -m pytest tests/test_evaluation_complementaire.py -v
 ```
 
-Le workflow lance pytest sur toute la suite. Le test B17 impose Hit@1 ≥ 0,75 et Hit@3 ≥ 0,90. Après pytest, B18 affiche les scores sur les 14 questions B33 sans imposer lui-même les seuils. La fidélité des extraits a été contrôlée séparément en local. Cette nouvelle CI n’a pas encore été exécutée sur GitHub.
+Le workflow lance pytest sur toute la suite. Le test B17 impose Hit@1 ≥ 0,75 et Hit@3 ≥ 0,90. Après pytest, B18 affiche les scores sur les 14 questions B33 sans imposer lui-même les seuils. La fidélité des extraits a été contrôlée séparément en local. La CI de référence b7abdd4 a exécuté avec succès cette étape sur les deux versions ; la réanalyse de la correction M11-C reste à obtenir.
 
 Le [jeu complémentaire](donnees/eval_assistant_complementaire.json) contient six cas connus de retour. Son test de structure et les six appels à l’API sont inclus dans le total permanent. « Puis-je retourner un tapis ? » exige les deux extraits, règle générale et exception sur mesure. Les autres cas distinguent standard, sur mesure, non personnalisé, dégât à réception et remboursement. Ce jeu de régression est distinct de B33 et des mesures M09.
 

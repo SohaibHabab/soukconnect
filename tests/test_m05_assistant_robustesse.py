@@ -2,6 +2,8 @@
 
 import json
 from dataclasses import FrozenInstanceError
+from http.client import HTTPException
+from ssl import CERT_REQUIRED, SSLCertVerificationError
 from unittest.mock import patch
 
 import pytest
@@ -194,20 +196,89 @@ def test_etats_independants_sans_effet_metier():
 )
 def test_option_locale_restreinte_aux_extraits(statut, corps, attendu):
     passages = [Passage("a.md", "A", "Carte"), Passage("b.md", "B", "Virement")]
-    with patch("soukconnect.assistant.HTTPConnection") as connexion:
+    with patch("soukconnect.assistant.HTTPSConnection") as connexion:
         client = connexion.return_value
         reponse = client.getresponse.return_value.__enter__.return_value
         reponse.status = statut
         reponse.read.return_value = corps
         assert GenerateurOllama().generer("Paiement", passages) == attendu
+        connexion.assert_called_once()
+        args, options = connexion.call_args
+        assert args == ("127.0.0.1", 11434)
+        assert options["timeout"] == 60
+        assert options["context"].verify_mode == CERT_REQUIRED
+        assert options["context"].check_hostname is True
         client.close.assert_called_once()
 
 
 def test_aucune_connexion_externe():
-    with patch("soukconnect.assistant.HTTPConnection") as connexion:
+    with patch("soukconnect.assistant.HTTPSConnection") as connexion:
         g = GenerateurOllama(url="https://example.invalid")
         assert g.generer("Carte", [Passage("a.md", "A", "Carte")]) == "Carte"
         connexion.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://127.0.0.1:11434",
+        "http://localhost:11434",
+        "https://localhost:0",
+        "https://127.0.0.1:65536",
+        "https://localhost:１２３",
+        "https://localhost",
+        "https://127.0.0.1:11434/api/generate",
+        "https://localhost:11434?x=1",
+        "https://localhost:11434#fragment",
+        "https://localhost@exemple.invalid:11434",
+        "https://127.0.0.1.exemple.invalid:11434",
+        "https://[::1]:11434",
+    ],
+)
+def test_ollama_refuse_adresse_non_autorisee(url):
+    passage = Passage("a.md", "A", "Carte")
+    with (
+        patch("soukconnect.assistant.HTTPSConnection") as connexion,
+        patch("soukconnect.assistant.create_default_context") as contexte,
+    ):
+        assert GenerateurOllama(url=url).generer("Carte", [passage]) == passage.texte
+        connexion.assert_not_called()
+        contexte.assert_not_called()
+
+
+@pytest.mark.parametrize("hote", ["localhost", "127.0.0.1"])
+def test_ollama_epingle_boucle_locale(hote):
+    passage = Passage("a.md", "A", "Carte")
+    with patch("soukconnect.assistant.HTTPSConnection") as connexion:
+        client = connexion.return_value
+        client.getresponse.return_value.__enter__.return_value.status = 503
+        generateur = GenerateurOllama(url=f"https://{hote}:65535", delai_s=2)
+        assert generateur.generer("Carte", [passage]) == passage.texte
+        connexion.assert_called_once()
+        args, options = connexion.call_args
+        assert args == ("127.0.0.1", 65535)
+        assert options["timeout"] == 2
+        assert options["context"].verify_mode == CERT_REQUIRED
+        assert options["context"].check_hostname is True
+        client.close.assert_called_once()
+
+
+@pytest.mark.parametrize("erreur", [SSLCertVerificationError, TimeoutError, HTTPException])
+def test_ollama_echec_transport_tls(erreur):
+    passage = Passage("a.md", "A", "Carte")
+    with patch("soukconnect.assistant.HTTPSConnection") as connexion:
+        client = connexion.return_value
+        client.request.side_effect = erreur("Transport indisponible")
+        assert GenerateurOllama().generer("Carte", [passage]) == passage.texte
+        client.request.assert_called_once()
+        client.close.assert_called_once()
+
+
+@pytest.mark.parametrize("cible", ["create_default_context", "HTTPSConnection"])
+def test_ollama_echec_initialisation_tls(cible):
+    passage = Passage("a.md", "A", "Carte")
+    with patch(f"soukconnect.assistant.{cible}", side_effect=OSError("TLS indisponible")):
+        assert GenerateurOllama().generer("Carte", [passage]) == passage.texte
 
 
 @pytest.mark.parametrize(

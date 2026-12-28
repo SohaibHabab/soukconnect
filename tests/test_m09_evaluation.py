@@ -77,4 +77,8 @@ def test_repetition(cas):
         def obtenir():
             return ev.mesurer(cas[0], a, client, ev.passages())
 
-        assert obtenir() == obtenir()
+        premiere_mesure = obtenir()
+        seconde_mesure = obtenir()
+
+        assert premiere_mesure["http"] == 200
+        assert seconde_mesure == premiere_mesure

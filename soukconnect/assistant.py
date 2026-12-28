@@ -14,8 +14,9 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from html import escape
-from http.client import HTTPConnection, HTTPException
+from http.client import HTTPException, HTTPSConnection
 from pathlib import Path
+from ssl import create_default_context
 from typing import Protocol
 
 from soukconnect.outils import mots_normalises
@@ -217,12 +218,12 @@ def construire_prompt(question: str, passages: list[Passage]) -> str:
 
 
 class GenerateurOllama:
-    """Option B16 désactivée par défaut. Seuls les extraits exacts sont admis."""
+    """Option locale TLS désactivée par défaut. Seuls les extraits exacts sont admis."""
 
     nombre_passages = 3
 
     def __init__(
-        self, modele: str = "qwen2.5:1.5b", url: str = "http://localhost:11434", delai_s: int = 60
+        self, modele: str = "qwen2.5:1.5b", url: str = "https://127.0.0.1:11434", delai_s: int = 60
     ):
         self.modele, self.url, self.delai_s = modele, url, delai_s
 
@@ -233,10 +234,16 @@ class GenerateurOllama:
             "stream": False,
             "options": {"temperature": 0.1},  # réponses plus stables
         }
-        adresse = re.fullmatch(r"http://(?:localhost|127\.0\.0\.1):([0-9]{1,5})", self.url)
+        adresse = re.fullmatch(r"https://(?:localhost|127\.0\.0\.1):(\d{1,5})", self.url, re.ASCII)
         if adresse and 0 < int(adresse[1]) <= 65535:
-            client = HTTPConnection("127.0.0.1", int(adresse[1]), timeout=self.delai_s)
+            client = None
             try:
+                client = HTTPSConnection(
+                    "127.0.0.1",
+                    int(adresse[1]),
+                    timeout=self.delai_s,
+                    context=create_default_context(),
+                )
                 client.request(
                     "POST", "/api/generate", json.dumps(corps), {"Content-Type": "application/json"}
                 )
@@ -248,7 +255,8 @@ class GenerateurOllama:
             except (OSError, HTTPException, ValueError, KeyError, TypeError):
                 pass
             finally:
-                client.close()
+                if client is not None:
+                    client.close()
         return passages[0].texte
 
 

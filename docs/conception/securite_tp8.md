@@ -30,3 +30,11 @@ Extrait du rapport local SHA-256 `72bae27deaf982959db1943acd08a7360c0754b3343959
 Le relevé historique de Pillow 13.0.0 mentionne GHSA-rr9w-vmjp-9cg9 et CVE-2026-137940. Son applicabilité et une éventuelle version corrigée restent à établir. Le risque reste ouvert. pip check vérifie la cohérence des distributions installées, sans établir leur absence de vulnérabilités.
 
 Avant toute extension publique, traiter en priorité identité et autorisations, stockage transactionnel, coordination du stock et minimisation des données. Prévoir la gestion des paiements incertains, une revue des avis actualisée et les contrôles spécialisés manquants. Aucune nouvelle analyse de sécurité en M11-A.
+
+## M11-C · Diagnostic et correction proposée
+
+Sur la PR #15 au commit `b7abdd4b3143920f3655f03daa90f19398103754`, SonarCloud a détecté deux alertes ouvertes : `python:S5863` sur l’assertion de reproductibilité (tests/test_m09_evaluation.py, L80) et `python:S5332` sur le transport optionnel Ollama (soukconnect/assistant.py, L236). Le Quality Gate était FAILED (fiabilité C, sécurité B ; A exigé pour les deux). La couverture du nouveau code était 100 % et sa duplication 0 %.
+
+La correction distingue les deux mesures dans le test et remplace HTTP par HTTPS pour le générateur optionnel. Le port reste contrôlé, l’adresse de connexion reste 127.0.0.1 et le contexte TLS standard vérifie la chaîne de confiance et l’identité IP du serveur. Aucun contournement de certificat, repli HTTP, suivi de redirection ou connexion extérieure n’est autorisé. Les tests de transport simulent les réponses et les échecs, sans serveur réel. Ollama standard ne fournit pas TLS : un service TLS de boucle locale configuré avec un certificat de confiance valable pour 127.0.0.1 est nécessaire pour activer cette option. À défaut, le premier extrait est retourné ; le mode extractif de production reste inchangé.
+
+Le passage du Quality Gate doit être constaté sur une nouvelle analyse GitHub/SonarCloud. Le correctif ne résout pas B01–B10 ; en particulier, aucune certification de sécurité, réévaluation de Pillow ou exécution Daybreak n’est revendiquée. Le déploiement public reste déconseillé.
