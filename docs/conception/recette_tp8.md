@@ -1,5 +1,9 @@
 # TP8 M10-A · Recette fonctionnelle locale du 28 décembre 2026
 
+**Bilan M11-C.** Les deux écarts de M10-A ont fait l’objet de la correction décrite plus bas. Sous Windows, 922 tests passent avec 98,73 % de couverture. Les 170 évaluations et le contrat OpenAPI restent identiques. Les réserves de sécurité M10-B demeurent.
+
+### Historique M10-A
+
 Sohaib a autorisé la recette locale. Les tests permanents passent. Deux écarts fonctionnels restent à examiner avant validation. Aucun changement de production. L’audit de sécurité reste ouvert et distinct.
 
 ## Référence et méthode
@@ -157,7 +161,7 @@ M10 est clos pédagogiquement [avec réserves](securite_tp8.md). Le 28 décembre
 
 Les mentions de blocs temporaires et les nombres des sections précédentes décrivent les campagnes historiques. La copie binaire des trois blocs avec un LF final supplémentaire conserve les sources officielles. Les seuils B17 sont inchangés. Depuis la racine, suivre les [commandes du README](../../README.md).
 
-La suite historique passe seule (867), avec B12 (888), puis avec B12 et B17 (896). La suite finale passe avec 903 identifiants uniques et conserve les 867 identifiants dans leur ordre. Couverture combinée de 98,72665534804754 % (1900/1920 lignes, 426/436 branches). Les 15 cas de concurrence M07 passent. Ruff, pip check et la démonstration à 423,80 DH sont conformes. OpenAPI reste identique.
+La suite historique passe seule (867), avec B12 (888), puis avec B12 et B17 (896). La suite de M11-B passe avec 903 identifiants uniques et conserve les 867 identifiants dans leur ordre. Couverture combinée de 98,72665534804754 % (1900/1920 lignes, 426/436 branches). Les 15 cas de concurrence M07 passent. Ruff, pip check et la démonstration à 423,80 DH sont conformes. OpenAPI reste identique.
 
 B18 affiche Hit@1 et Hit@3 à 14/14 sur B33 et termine avec le code 0. La comparaison séparée des réponses aux extraits de FAQ confirme 14/14. Le jeu complémentaire contient six cas de régression connus. Un test vérifie son contrat et six cas paramétrés interrogent l’API. La question du tapis reçoit les passages « Retourner un article » et « Articles qui ne peuvent pas être retournés », score 0,438. Les sorties M09 restent identiques, avec 98 critères satisfaits sur 100 et 62 réponses complètes sur 65. Les populations restent séparées.
 

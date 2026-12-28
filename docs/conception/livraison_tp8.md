@@ -1,6 +1,6 @@
 # Livraison cible v1.0.0
 
-Ce plan décrit des étapes futures. Seule la préparation M11-A est autorisée. Aucun accord de publication ou état de protection GitHub n’est présumé.
+Sohaib a autorisé la livraison sous conditions. La [PR #15](https://github.com/SohaibHabab/soukconnect/pull/15) porte le TP8. Vérifier chaque résultat sur le SHA concerné avant la fusion, puis sur main avant le tag et la release.
 
 ## M11-A · Préparer localement
 
@@ -26,8 +26,12 @@ Avec accord de publication, créer le tag annoté v1.0.0 sur le SHA validé avec
 
 Rassembler SHA, liens PR, jobs, Quality Gate, release, résultats post-fusion et preuves autorisées. Vérifier le dossier sur une copie propre de la version livrée. Répéter le [parcours de dix minutes](soutenance_tp8.md) avec des données fictives. Conserver les réserves non levées.
 
-## Référence de reprise après correction pédagogique
+## Historique de reprise M11-B avant le premier commit TP8
 
 Base locale 5179a5a052d9b4dbdc615601820b6f115ac33bec sur feature/tp8-api-ia. Les 137 fichiers inventoriés comprennent 49 chemins différents de HEAD. La liste cumulative des preuves remplace celle des 43 chemins pour une future demande d’autorisation. Le ZIP de correction contient seulement les 11 fichiers de cette étape. Les cinq ajouts et le changement du workflow doivent être explicitement pris en compte dans la prochaine autorisation.
 
-Les 903 tests comprennent 867 historiques, 29 officiels et 7 complémentaires. Empreinte des identifiants ordonnés joints par LF sans LF terminal : f32e864d4376eab479faeca684ec6a91ac245c6b550b681e4593e18e7aee2da9. Vérifier de nouveau les résultats, les deux versions Python distantes, l’étape B18 et le Quality Gate sur le futur SHA. Publication toujours suspendue.
+Les 903 tests comprennent 867 historiques, 29 officiels et 7 complémentaires. Empreinte des identifiants ordonnés joints par LF sans LF terminal : f32e864d4376eab479faeca684ec6a91ac245c6b550b681e4593e18e7aee2da9. Vérifier de nouveau les résultats, les deux versions Python distantes, l’étape B18 et le Quality Gate sur le futur SHA. La publication était alors suspendue.
+
+## Contrôle M11-C
+
+Le correctif 9710f26 conserve les 903 identifiants historiques et ajoute 19 tests. La suite Windows atteint 922 réussites et 98,73 % de couverture. Les preuves distantes de b7abdd4 ne valident pas cette révision.

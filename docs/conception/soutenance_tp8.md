@@ -12,7 +12,7 @@ Avant la séance, suivre le [lancement local](../../README.md), démarrer sur un
 | 3:15–4:15 | Ajouter deux unités. Vérifier le compteur et le sous-total à 299,80 DH. |
 | 4:15–5:30 | Choisir la carte fictive du support. Vérifier la confirmation payée, les 35 DH de livraison, le total de 334,80 DH, le délai de trois jours, le stock et le panier vidé. Expliquer Observer. |
 | 5:30–7:30 | Demander « Puis-je payer en espèces ? », puis « Puis-je retourner un tapis ? ». Montrer le délai général et l’exception sur mesure, les deux titres dans retours.md, puis comparer avec « Puis-je retourner un tapis sur mesure ? ». |
-| 7:30–8:30 | Montrer les 867 tests locaux, la couverture de 98,73 %, les 14 questions officielles et la différence entre classement et fidélité. |
+| 7:30–8:30 | Montrer les 922 tests locaux, la couverture de 98,73 %, les 14 questions officielles et la différence entre classement et fidélité. |
 | 8:30–9:15 | Défendre la réutilisation du domaine Python et la séparation entre contrat HTTP et règles métier. |
 | 9:15–10:00 | Assumer la volatilité et l’identité déclarative. Proposer une persistance transactionnelle et une autorisation par ressource avant tout usage public. |
 

@@ -1,6 +1,6 @@
 [project]
 name = "soukconnect"
-version = "0.1.0"
+version = "1.0.0"
 description = "Plateforme SaaS de vente en ligne pour les coopératives d'artisans marocains"
 requires-python = ">=3.12"
 

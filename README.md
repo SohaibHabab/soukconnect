@@ -2,7 +2,7 @@
 
 SoukConnect est une marketplace pédagogique de coopératives marocaines développée par [Sohaib HABAB](https://github.com/SohaibHabab) pour le module M114 à INNIA Settat. Le parcours relie la recherche d’un produit à sa commande, puis à une réponse documentée du service client.
 
-**Version cible v1.0.0 en préparation locale.** La release officielle reste à publier. Démonstration sur la boucle locale, avec des données fictives uniquement.
+**SoukConnect v1.0.0 · module M114.** Consultez les [versions publiées](https://github.com/SohaibHabab/soukconnect/releases) pour identifier la révision distribuée. Utilisez uniquement des données fictives sur la boucle locale.
 
 ## Essayer la boutique
 
@@ -18,7 +18,7 @@ Les avis, favoris, exports des ventes, tarifs par ville, codes promotionnels et 
 
 ## Installation et lancement
 
-Python 3.12 minimum. Sur le poste de préparation, utiliser la copie locale contenant le TP8. Le clonage ci-dessous s’adresse aux lecteurs après publication du code sur main. Un clone antérieur ne contient pas les ajouts locaux.
+Python 3.12 minimum. Depuis une archive de la version souhaitée, ouvrez le dossier contenant pyproject.toml. Pour obtenir la branche principale, utilisez les commandes suivantes.
 
 ```sh
 git clone https://github.com/SohaibHabab/soukconnect.git
@@ -118,9 +118,9 @@ python -m ruff format --check .
 python -m pip check
 ```
 
-Sous Windows avec Python 3.13.15, 903 tests permanents réussis, couverture combinée de 98,73 % pour un seuil de 80 %. Ruff et pip check conformes. Exécutions distinctes des blocs B12 (21/21), B17 (8/8), B18 (14/14) et des 15 cas de concurrence M07. La [CI](.github/workflows/ci.yml) cible Python 3.12 et 3.15 sous Ubuntu. La [CI de référence TP8](https://github.com/SohaibHabab/soukconnect/actions/runs/52308959286) au commit b7abdd4 a réussi sur les deux versions Python. SonarCloud a signalé deux alertes (fiabilité C, sécurité B). La correction M11-C préparée sur une copie Linux porte la suite à 922 tests et conserve 98,73 % de couverture combinée, mais sa nouvelle CI et son Quality Gate restent à vérifier après publication autorisée.
+Sous Windows avec Python 3.13.15, les 922 tests passent avec 98,73 % de couverture combinée pour un seuil de 80 %. Les 19 nouveaux cas de transport complètent les 903 tests de référence. Ruff et pip check passent, ainsi que B12 (21/21), B17 (8/8), B18 (14/14) et les 15 cas de concurrence M07. La [CI](.github/workflows/ci.yml) cible Python 3.12 et 3.15 sous Ubuntu. Vérifier la CI et le Quality Gate sur le SHA à livrer. Le [diagnostic initial et les corrections](docs/conception/securite_tp8.md) restent documentés.
 
-M10 est clos pédagogiquement avec réserves. Aucune authentification réelle, données en mémoire et verrou limité à une instance Etat dans un processus. Daybreak indisponible, avis de dépendances incomplets. Déploiement public déconseillé. Voir les [limites de sécurité](docs/conception/securite_tp8.md).
+M10 est clos pédagogiquement avec réserves. Aucune authentification réelle, données en mémoire et verrou limité à une instance Etat dans un processus. Paiements simulés, Daybreak non exécuté, avis Pillow ouvert et audit des dépendances incomplet. Déploiement public déconseillé. Voir les [limites de sécurité](docs/conception/securite_tp8.md).
 
 ### Rejouer les évaluations
 
