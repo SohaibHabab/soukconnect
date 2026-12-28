@@ -16,7 +16,6 @@ from dataclasses import dataclass
 from html import escape
 from http.client import HTTPException, HTTPSConnection
 from pathlib import Path
-from ssl import create_default_context
 from typing import Protocol
 
 from soukconnect.outils import mots_normalises
@@ -242,7 +241,6 @@ class GenerateurOllama:
                     "127.0.0.1",
                     int(adresse[1]),
                     timeout=self.delai_s,
-                    context=create_default_context(),
                 )
                 client.request(
                     "POST", "/api/generate", json.dumps(corps), {"Content-Type": "application/json"}

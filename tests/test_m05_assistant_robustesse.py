@@ -2,7 +2,7 @@
 
 import json
 from dataclasses import FrozenInstanceError
-from http.client import HTTPException
+from http.client import HTTPException, HTTPSConnection
 from ssl import CERT_REQUIRED, SSLCertVerificationError
 from unittest.mock import patch
 
@@ -206,8 +206,7 @@ def test_option_locale_restreinte_aux_extraits(statut, corps, attendu):
         args, options = connexion.call_args
         assert args == ("127.0.0.1", 11434)
         assert options["timeout"] == 60
-        assert options["context"].verify_mode == CERT_REQUIRED
-        assert options["context"].check_hostname is True
+        assert "context" not in options
         client.close.assert_called_once()
 
 
@@ -239,11 +238,11 @@ def test_ollama_refuse_adresse_non_autorisee(url):
     passage = Passage("a.md", "A", "Carte")
     with (
         patch("soukconnect.assistant.HTTPSConnection") as connexion,
-        patch("soukconnect.assistant.create_default_context") as contexte,
+        patch("http.client.HTTPConnection.connect") as transport,
     ):
         assert GenerateurOllama(url=url).generer("Carte", [passage]) == passage.texte
         connexion.assert_not_called()
-        contexte.assert_not_called()
+        transport.assert_not_called()
 
 
 @pytest.mark.parametrize("hote", ["localhost", "127.0.0.1"])
@@ -258,8 +257,7 @@ def test_ollama_epingle_boucle_locale(hote):
         args, options = connexion.call_args
         assert args == ("127.0.0.1", 65535)
         assert options["timeout"] == 2
-        assert options["context"].verify_mode == CERT_REQUIRED
-        assert options["context"].check_hostname is True
+        assert "context" not in options
         client.close.assert_called_once()
 
 
@@ -274,11 +272,26 @@ def test_ollama_echec_transport_tls(erreur):
         client.close.assert_called_once()
 
 
-@pytest.mark.parametrize("cible", ["create_default_context", "HTTPSConnection"])
-def test_ollama_echec_initialisation_tls(cible):
+def test_ollama_echec_initialisation_tls():
     passage = Passage("a.md", "A", "Carte")
-    with patch(f"soukconnect.assistant.{cible}", side_effect=OSError("TLS indisponible")):
+    with patch("soukconnect.assistant.HTTPSConnection", side_effect=OSError("TLS indisponible")):
         assert GenerateurOllama().generer("Carte", [passage]) == passage.texte
+
+
+def test_ollama_contexte_tls_par_defaut():
+    passage = Passage("a.md", "A", "Carte")
+    with (
+        patch.object(HTTPSConnection, "request", autospec=True) as requete,
+        patch("http.client.HTTPConnection.connect") as transport,
+    ):
+        requete.side_effect = SSLCertVerificationError("Certificat refuse")
+        assert GenerateurOllama().generer("Carte", [passage]) == passage.texte
+        requete.assert_called_once()
+        client = requete.call_args.args[0]
+        assert client.host == "127.0.0.1"
+        assert client._context.verify_mode == CERT_REQUIRED
+        assert client._context.check_hostname is True
+        transport.assert_not_called()
 
 
 @pytest.mark.parametrize(
