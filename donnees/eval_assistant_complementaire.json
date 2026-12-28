@@ -1,0 +1,45 @@
+[
+  {
+    "id": "tapis-ambigu",
+    "question": "Puis-je retourner un tapis ?",
+    "sources": [
+      "retours.md › Retourner un article",
+      "retours.md › Articles qui ne peuvent pas être retournés"
+    ]
+  },
+  {
+    "id": "standard",
+    "question": "Puis-je retourner un tapis standard ?",
+    "sources": [
+      "retours.md › Retourner un article"
+    ]
+  },
+  {
+    "id": "sur-mesure",
+    "question": "Puis-je retourner un tapis sur mesure ?",
+    "sources": [
+      "retours.md › Articles qui ne peuvent pas être retournés"
+    ]
+  },
+  {
+    "id": "non-personnalise",
+    "question": "Puis-je renvoyer un tapis non personnalisé ?",
+    "sources": [
+      "retours.md › Retourner un article"
+    ]
+  },
+  {
+    "id": "reception",
+    "question": "Mon tapis est abîmé à la réception, que faire ?",
+    "sources": [
+      "retours.md › Article abîmé à la réception"
+    ]
+  },
+  {
+    "id": "remboursement",
+    "question": "Quel délai de remboursement après retour du tapis ?",
+    "sources": [
+      "retours.md › Remboursement"
+    ]
+  }
+]

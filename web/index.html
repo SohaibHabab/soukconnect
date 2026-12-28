@@ -5,20 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SoukConnect : les produits des coopératives d'artisans marocains, en direct.">
   <title>SoukConnect · Coopératives d'artisans</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="boutique.css">
 </head>
 <body>
-  <header>
+  <header class="entete">
     <h1>SoukConnect</h1>
     <p>Les coopératives d'artisans marocains, en ligne.</p>
+    <nav aria-label="Accès rapide">
+      <a href="#titre-catalogue">Catalogue</a>
+      <a href="#titre-panier">Panier <span id="compteur"></span></a>
+      <a href="#titre-assistant">Assistant</a>
+    </nav>
   </header>
-  <main>
-    <section>
-      <h2>Bientôt en ligne</h2>
-      <p>Huile d'argan d'Essaouira, poterie de Safi, tapis du Moyen Atlas : le catalogue arrive.</p>
+
+  <main class="mise-en-page">
+    <section class="catalogue" aria-labelledby="titre-catalogue">
+      <h2 id="titre-catalogue">Catalogue</h2>
+      <form id="filtres" class="filtres">
+        <label>Recherche <input type="search" name="q" placeholder="argan, tajine…"></label>
+        <label>Catégorie
+          <select name="categorie"><option value="">Toutes</option></select>
+        </label>
+        <label>Prix minimum (DH) <input type="number" name="prixMin" min="0" step="0.01"></label>
+        <label>Prix maximum (DH) <input type="number" name="prixMax" min="0" step="0.01"></label>
+        <button type="submit">Filtrer</button>
+        <button type="reset" class="secondaire">Réinitialiser</button>
+      </form>
+      <p id="message-categories" class="erreur" aria-live="polite"></p>
+      <p id="message-catalogue" class="message" aria-live="polite"></p>
+      <ul id="produits" class="grille"></ul>
     </section>
+
+    <aside class="colonne">
+      <section aria-labelledby="titre-panier" class="carte-bloc">
+        <h2 id="titre-panier">Panier</h2>
+        <ul id="lignes-panier" class="lignes"></ul>
+        <p class="total">Sous-total : <strong id="sous-total">—</strong></p>
+        <p id="message-panier" class="message" aria-live="polite"></p>
+        <button id="relire" type="button" hidden>Actualiser le panier</button>
+        <form id="form-commande" autocomplete="off">
+          <label>Moyen de paiement
+            <select name="moyen" id="moyen">
+              <option value="livraison">À la livraison</option>
+              <option value="carte">Carte bancaire</option>
+              <option value="virement">Virement</option>
+              <option value="mobile">Paiement mobile</option>
+            </select>
+          </label>
+          <label id="champ-carte" hidden>Numéro de carte fictif
+            <input name="numero_carte" inputmode="numeric" autocomplete="off" required disabled>
+          </label>
+          <label id="champ-telephone" hidden>Téléphone fictif
+            <input name="telephone" inputmode="tel" autocomplete="off" required disabled>
+          </label>
+          <small>Paiement simulé. Utilisez uniquement des données fictives.</small>
+          <button type="submit" disabled>Commander</button>
+        </form>
+        <p id="message-commande" class="message" aria-live="polite"></p>
+      </section>
+
+      <section aria-labelledby="titre-assistant" class="carte-bloc">
+        <h2 id="titre-assistant">Assistant client</h2>
+        <form id="form-assistant" novalidate>
+          <label>Votre question
+            <textarea name="question" rows="2" required minlength="3" aria-describedby="aide-question" placeholder="Puis-je retourner un tapis ?"></textarea>
+            <small id="aide-question">De 3 à 300 caractères.</small>
+          </label>
+          <button type="submit">Demander</button>
+        </form>
+        <div id="reponse-assistant" class="reponse" aria-live="polite"></div>
+      </section>
+    </aside>
   </main>
-  <footer>
-    <p>Projet M114 · INNIA · Université Hassan 1er, Settat</p>
+
+  <footer class="pied">
+    <p>Projet M114 · INNIA · Université Hassan 1er, Settat · API documentée sur <a href="/docs">/docs</a></p>
   </footer>
+  <script src="boutique.js" type="module"></script>
 </body>
 </html>

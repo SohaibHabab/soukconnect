@@ -34,6 +34,8 @@ jobs:
         run: |
           python -m pytest --cov --cov-report=xml --cov-report=term
           test -s coverage.xml
+      - name: Evaluation documentaire officielle (B18)
+        run: python -m mesures.evaluer_assistant
       - name: Analyse SonarQube Cloud
         if: >-
           matrix.python-version == '3.15' &&

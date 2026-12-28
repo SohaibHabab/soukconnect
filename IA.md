@@ -397,3 +397,129 @@ Courbe enregistrée : docs\mesures\courbe_tp5.png
 - Codex a rédigé 23 cas complémentaires sur les villes, les seuils, les arrondis, le panier vide, les produits mixtes, les remises, les paiements, les historiques et l’absence de mutation en cas de frais invalides. Ruff a formaté le fichier de robustesse. Les six cas officiels et les 23 cas complémentaires ont réussi séparément.
 - Bilan local — 539 tests réussis, les 510 identifiants historiques conservés dans le même ordre. Couverture combinée de 97,95 % à 98,00 % au seuil inchangé de 80 %. Livraison à 100 % (20 instructions et 4 branches), commande à 95,06 %. Codex a comparé les résultats à une copie temporaire du squash. Ruff valide 84 fichiers et la démonstration affiche 423,80 DH.
 - US-36 reste en cours. L’audit indépendant de ChatGPT est prévu après remise des exports. Aucune revue humaine ou validation distante de ces changements locaux n’est revendiquée.
+
+## 2026-12-27 — TP8, M02 — Architecture et préparation de l’environnement
+
+- Demande adressée à Codex après l’audit documentaire M01 réalisé avec Codex — vérifier la base Git, préparer le parcours Python du support M114, préserver les six stories, contrôler les dépendances et les données, rédiger la décision architecturale et préparer les exports. Outils employés — PowerShell, Git, GitHub, Python, PyPI, pip, uv temporaire, pytest-cov et Ruff.
+- Codex a vérifié la fusion de #14, l’arbre et les six tags, avancé main en fast-forward puis créé feature/tp8-api-ia au commit 5179a5a052d9b4dbdc615601820b6f115ac33bec. Le rapport M01 et le support local ont été contrôlés par SHA-256.
+- Proposition retenue pour audit — couches FastAPI, DTO, services, dépôts mémoire, boutique statique et RAG extractif. Conserver les contrats TP7 et la livraison standard du squelette. Aucune nouvelle route ni implémentation métier. Les modules de l’ADR sont futurs.
+- Codex a conservé B1, y compris httpx2, sans substitution. Sur Windows, Python 3.12.16 et 3.15.3 isolés ont accepté FastAPI/Uvicorn/httpx2 aux minimums 0.160.0/0.50.0/2.18.0 et en résolution 0.169.1/0.58.0/2.18.2. Dans les quatre environnements, contrôle de cohérence réussi et TestClient fondé sur httpx2.Client, schéma d’une application vide obtenu en HTTP 200. Dans .venv Python 3.13.15, 17 ajouts et 20 versions conservées, pip check et même essai réussis.
+- Codex a comparé les blocs B29 à B33 au kit et aux empreintes de M01. Les quatre FAQ et le JSON reprennent le texte UTF-8 avec le LF final du kit. Les 14 cas ciblent des titres présents. Aucun ajout commercial ni correction du contenu fourni.
+- Référence avant modification sous .venv — 539 identifiants distincts et 539 tests réussis, couverture 98,00 %, livraison 100 %, Ruff conforme, 84 fichiers formatés, démonstration à 423,80 DH et git diff --check réussi. Les résultats après modification figurent dans le rapport M02 externe.
+- À confirmer — clôture documentaire TP7, cadre des exercices personnels et ordre de chargement de l’assistant. Audit indépendant et autorisation de Sohaib attendus. Aucune revue humaine ni validation CI de M02 revendiquée.
+- Après préparation, Codex a retrouvé les 539 tests réussis et les mêmes identifiants dans le même ordre, 98,00 % de couverture globale et 100 % sur livraison.py. Ruff check et git diff --check réussis. Ruff format --check confirme 89 fichiers conformes, dont les cinq nouveaux Markdown vérifiés en mode détaillé. Démonstration à 423,80 DH. Aucun test TP8 du professeur exécuté à ce stade.
+
+## 2026-12-27 — TP8, M03 — Dépôts, fabrique et façade
+
+- Sohaib a autorisé Codex à reprendre uniquement M03 et à employer des tests complémentaires autonomes. Les cinq copies du support et les empreintes M01 concordent. Aucun test autonome fourni pour B4–B6. B12 utilise les routes HTTP et les données de démonstration. Son essai initial avait échoué à la collecte faute de soukconnect.api. B12 est réservé à M07 et n’a pas été relancé pendant la reprise.
+- Codex a repris les dépôts mémoire B4 et la fabrique injectée B5, puis adapté la façade B6 en conservant son contrat public. L’appelant fournit le panier et le moyen déjà créé. La fabrique délègue les validations au domaine. PaiementMobile conserve le téléphone normalisé en mémoire. Aucun changement du domaine historique.
+- Codex a rédigé les 24 cas complémentaires de tests/test_m03_services_robustesse.py. Rouge initial sous Python 3.13.15 de .venv — erreur de collecte sur soukconnect.depots. Avec les blocs fournis, 23 réussites et un échec réel de restauration du panier après TimeoutError. Après correction de la façade, 24 réussites séparément.
+- Commande.depuis_panier vide le panier à la création. La façade mémorise avant cet appel les lignes immuables, puis annule la commande en attente et rétablit les produits, leur ordre et leurs quantités si le paiement lève une exception. L’exception est propagée. Enregistrement et notification restent hors de cette compensation. Aucun rejeu automatique. Un délai dépassé ne détermine pas le résultat bancaire. Une panne après paiement accepté peut laisser une commande non enregistrée ou une notification incomplète.
+- Vérifications Windows avec pytest, pytest-cov, Ruff et la démonstration — 539 identifiants historiques inchangés dans le même ordre, 563 tests réussis, couverture de 98,00 % à 98,10 %, trois nouveaux modules à 100 %, 93 fichiers conformes et total de 423,80 DH. Aucun résultat officiel TP8, contrôle distant ou avis humain revendiqué. Audit indépendant attendu avant M04.
+
+## 2026-12-27 — TP8, M04 — Catalogue et données de démonstration
+
+- Sohaib a demandé à Codex d’implémenter B7 et B8, de vérifier les données, le partage des produits et l’isolation des états, puis de préparer les exports M04. Les cinq copies HTML du support M114 sont identiques. Empreintes SHA-256 vérifiées avec M01 pour B7 (4385875ecb33eba56c846de258686d338a8d3e5881a4cf5f8de404daf9c18837) et B8 (212d4bc29da0b6e1af834d6ef9d06473abf1152dfc507a0f03e08f146c3868c3).
+- B7 est repris avec un LF final. ServiceCatalogue conserve Catalogue et Categorie, construit ArbrePrix et IndexTexte et filtre sans recopier les produits. Les intervalles sont inclusifs et le tri est croissant. Les index portent sur les prix et noms initiaux. Les changements de stock restent visibles par référence.
+- B8 reprend les coopératives Argan Mogador, Fakhar Safi, Zarbia Azilal et Jeld Fès. Les douze références ARG-250, ARG-260, ARG-500, ARG-310, POT-12, POT-20, TAP-01, TAP-90, CUI-07, CUI-15, ATL-01 et ATL-02 sont publiées et classées une seule fois chacune. Codex a utilisé Decimal directement et appliqué Ruff. La structure syntaxique a été comparée au bloc adapté. Des champs communs ont aussi été comparés à B34.
+- Chaque appel à creer_etat_demo crée ses produits, ses dépôts, sa fabrique avec passerelle simulée, son bus et son observateur AlerteStock. ServiceCommande conserve le bus abonné. Le champ assistant reste à None, sans import ni instanciation avant M05. Aucun stockage durable ni synchronisation entre processus.
+- Codex a écrit 33 cas complémentaires autonomes, dont une recherche arabe sur fixture hors démonstration. Avec Python 3.13.15 de .venv sous Windows, pytest et pytest-cov ont confirmé 563 tests avant, puis 596 réussis, les 563 identifiants inchangés dans le même ordre, couverture de 98,10 % à 98,28 % et 100 % sur les deux nouveaux modules. Ruff conforme, 96 fichiers formatés et démonstration à 423,80 DH. Aucun test officiel TP8 exécuté, aucune validation distante ou humaine revendiquée. Audit indépendant attendu avant M05.
+
+## 2026-12-28 — TP8, M04-Correction — Identité des produits entre états
+
+- L’audit indépendant de ChatGPT a signalé qu’un produit d’un autre état recevait la catégorie locale du même SKU. Sohaib a demandé à Codex de reproduire le défaut, de limiter la correction à ServiceCatalogue.categorie_de et de régénérer les exports M04 depuis M03.
+- Sous Windows avec Python 3.13.15 de .venv, les 596 tests précédents réussissaient. Codex a ajouté cinq tests complémentaires. Avant correction, le test inter-états a obtenu « Huiles » au lieu de None pour ARG-500, les quatre autres cas ont réussi.
+- Codex a appliqué la correction proposée. Catalogue.trouver fournit la référence locale. Un SKU absent ou un objet distinct renvoie None. La comparaison par identité est nécessaire car Produit.__eq__ compare les SKU. La signature et les classes métier restent inchangées.
+- Après correction, les cinq nouveaux cas, les 33 tests M04 initiaux et les 563 tests historiques ont réussi séparément avec pytest. Les résultats détaillés de la suite avec couverture, de Ruff et de la démonstration figurent dans le rapport de correction. Aucune revue humaine ni validation distante revendiquée. Audit indépendant attendu avant M05.
+
+## 2026-12-28 — TP8 M05 — Assistant documentaire (Codex)
+
+- J’ai utilisé Codex pour adapter le moteur B16, rétablir les trois lignes B8 d’injection par état, rédiger les tests complémentaires et exécuter les contrôles Windows. Les cinq copies du support concordent. B9 à B11 concernent les DTO, l’API et le lancement, hors implémentation M05.
+- Les quatre FAQ UTF-8 donnent 15 sections de niveau 2. L’index TF-IDF sur titres et corps utilise les mots normalisés et le cosinus. Tri stable, seuil inclusif 0,12 et citation fichier › titre. L’extrait original est conservé. L’option Ollama reste inactive en démonstration.
+- Défenses combinées contre les injections directes et indirectes par séparation des données, échappement, filtrage et vérification des extraits. Neuf tests ciblés réussis, sans garantie absolue.
+- B17 inchangé, 8 tests réussis hors dépôt. B18 sur les 14 questions donne Hit@1 de 12/14 (85,71 %) et Hit@3 de 14/14. Les 14 citations sont fidèles. Les délais de réception et l’exclusion des tapis sur mesure arrivent seulement en troisième position. Le classement lexical peut donc fournir un extrait inadapté.
+- Avec Python 3.13.15, 601 tests avant (98,29 %), puis 629 tests réussis dont 28 complémentaires (98,43 % et assistant.py à 100 %). Ruff conforme sur 98 fichiers formatés. Démonstration à 423,80 DH. Audit indépendant attendu avant M06.
+- Empreintes SHA-256 des données inchangées
+
+- donnees/faq/cooperatives.md — 152889ac3a387bf71bc112bae214896547f14b0dbcc7619994db8d9ab89d4e40
+- donnees/faq/livraison.md — ef16ed4a5f176b9bbeec937f9df62f6806c6c417470a91dc33ade95c332a288e
+- donnees/faq/paiement.md — 5490d53123feffbdf0e39d81636dcb8a39be22144c74d90efa3bb5921df67708
+- donnees/faq/retours.md — c20f06fde5abe4eb9a00c21a783b375b4c4931ed2337c4152d992411d277fbd5
+- donnees/eval_assistant.json — 664657343682ecda48e273044aa84876185a0facfb778256389f1455422ee59e
+
+## 2026-12-28 — TP8 M05-Correction — Pertinence documentaire (Codex)
+
+- L’audit indépendant ChatGPT a signalé deux défauts reproduits sous Windows. Le suivi du colis (0,281183) précédait les délais de livraison (3e, 0,196900). La règle générale de retour (0,280912) précédait l’exclusion du sur-mesure (3e, 0,152206).
+- Codex a ajouté les tests puis adapté le classement. Le moteur reconnaît le contexte avant suppression des mots vides, enrichit la requête sans bonus chiffré et sélectionne les passages selon les délais ou les exclusions explicites. Cosinus TF-IDF et seuil inclusif de 0,12 conservés.
+- Sur les 15 premiers cas, 7 échecs puis 15 succès. Après ajout de deux cas, un échec lié à la confusion entre remboursement et paiement à la livraison. La vérification par phrase a porté les 17 tests au vert.
+- B18 inchangé donne Hit@1 de 12/14 à 14/14 et Hit@3 stable à 14/14. Délais de livraison (0,415) et exclusion (0,222) désormais en tête. Les douze autres premières sources et scores arrondis sont inchangés. Les 14 extraits correspondent aux sections citées.
+- 646 tests réussis dont 601 historiques, 28 M05 initiaux et 17 nouveaux. Les 9 tests d’injection initiaux passent. B17 séparé, 8 réussites. Couverture de 98,43 % à 98,49 %, assistant.py à 100 %. Ruff conforme, 98 fichiers formatés. Démonstration à 423,80 DH.
+- Les règles lexicales peuvent mal interpréter une négation, une formulation inédite ou une question multiple. Aucun changement des FAQ ou du jeu de référence. Audit indépendant attendu avant M06.
+
+## 2026-12-28 — TP8 M06 — API REST versionnée (Codex)
+
+- Codex a intégré les 11 DTO Pydantic de B9, les routes et la fabrique FastAPI de B10, puis vérifié la cible Uvicorn de B11 sans démarrer de serveur public. Les montants sont des centimes entiers. Les questions de 3 à 300 caractères ne peuvent pas être entièrement blanches.
+- Les 12 opérations /api/v1 couvrent produits, catégories, paniers, lignes, commandes, expédition, annulation et questions. Les deux opérations décrites en commentaire dans B10 sont exigées par B12 et délèguent à ServiceCommande. La racine sert le fichier web existant sans le modifier.
+- Chaque application reçoit son Etat ou en construit un. TestClient utilise httpx2. Les tests vérifient notamment l’isolation, la compensation du refus de paiement, l’événement unique, OpenAPI, les citations et l’absence de données de paiement dans les réponses contrôlées.
+- Succès 200, 201 et 204. Erreurs 400, 402, 403, 404, 409 et 422, avec traitement distinct des pannes internes 500. Les erreurs de validation omettent les entrées brutes. X-Client-Email est une simulation facultative et ne constitue pas une authentification.
+- Avant implémentation, B12 ne pouvait pas importer le module. Avec B10 brut, 20 réussites et une annulation en 405. Les tests complémentaires ont donné 7 échecs et 22 succès. Après correction, B12 inchangé sur copie temporaire donne 21/21. Les 29 tests complémentaires, dont 10 ciblés en intégration, et les 646 historiques passent.
+- Windows, Python 3.13.15 de .venv. 675 réussites permanentes, couverture combinée de 98,49 % à 98,63 %, api.py et schemas.py à 100 %. Ruff conforme sur 101 fichiers et démonstration à 423,80 DH. Aucune validation distante ou humaine revendiquée. Audit indépendant attendu avant M07.
+
+## 2026-12-28 — TP8 M07 — Diagnostic d’intégration API (Codex)
+
+- À la demande de Sohaib, Codex a contrôlé les références M06, le support et les contrats du kit en lecture seule, écrit les tests complémentaires M07 et documenté les résultats dans docs/conception/integration_tp8.md. Les validations ont utilisé Python 3.13.15 de .venv sous Windows.
+- Base conforme, 675 tests historiques réussis et empreinte conservée. Les 27 scénarios hors concurrence ont réussi. Les douze opérations ont été exercées avec TestClient et sur Uvicorn limité à 127.0.0.1. Le processus a été arrêté et le port contrôlé. La politique standard reste active. Aucune validation du frontend ou de production distante.
+- Sur quatre contrôles de concurrence, les publications sur deux produits distincts passent. Trois tests échouent sous synchronisation explicite entre contrôle et débit. Stock négatif, double commande pour un panier et perte d’une ligne ajoutée pendant la commande. Aucun résultat métier substitué. Aucun test ignoré ni affaibli.
+- M07 seul donne 28 réussites et 3 échecs. Suite complète, 703 réussites et 3 échecs sur 706, couverture de 98,63 %. B12 et B17 séparés donnent 21 et 8 réussites. B18 et fidélité à 14/14. Ruff conforme sur 102 fichiers, pip check et git diff --check réussis, démonstration à 423,80 DH.
+- X-Client-Email reste facultatif et simulé. Le diagnostic propose une synchronisation par état en mémoire. Aucun code de production modifié. Validation bloquée en attente de l’autorisation explicite de Sohaib. M08 non commencée.
+
+## 2026-12-28 — TP8 M07-CORRECTION — Synchronisation par état
+
+- Sohaib a autorisé la correction ciblée après examen du diagnostic par ChatGPT. Codex a reproduit les trois défauts, documenté les frontières, ajouté un Lock par Etat dans donnees_demo.py et protégé dans api.py onze opérations synchrones jusqu’à la construction des DTO. L’assistant reste indépendant. Aucun changement du domaine ou du service de commande.
+- Codex a adapté les quatre tests de concurrence et ajouté onze cas. Les mêmes tests A, B et C échouent sur une copie utilisant les routes M07 initiales et réussissent sur les routes corrigées. Les 20 répétitions des 15 cas concurrents ont donné 300 réussites, sans thread supplémentaire restant après nettoyage.
+- Windows, Python 3.13.15 de .venv. Avant, 703 réussites et 3 échecs. Après, 717 réussites dont 675 historiques et 42 M07. Couverture de 98,63 % à 98,64 %, api.py et donnees_demo.py à 100 %. B12 et B17 séparés, 21 et 8 réussites. B18 et fidélité, 14/14. Ruff conforme, pip check et git diff --check réussis. Démonstration à 423,80 DH.
+- Les essais HTTP réels sous Uvicorn local confirment les réponses concurrentes attendues et le schéma inchangé. Verrou limité à un état en mémoire et un processus, sans garantie distribuée ni reprise après panne. Le rapport détaille les limites. Audit indépendant ChatGPT encore attendu, aucune validation distante revendiquée.
+
+## 2026-12-28 — TP8 M08 — Intégration de la boutique officielle
+
+- Sohaib a autorisé M08 après validation de M07-CORRECTION par ChatGPT. Codex a vérifié les références et intégré les ressources B35 à B37 du professeur dans web/. Le montage statique existant suffit. Aucun changement du serveur, des DTO, des données, du domaine, du moteur documentaire ou des tests antérieurs.
+- Codex a adapté les filtres, les messages, les champs conditionnels, la gestion des réponses tardives et la reprise du panier. Il a ajouté dix contrôles HTTP et documenté les adaptations dans docs/conception/frontend_tp8.md. Les paiements sont fictifs. Le bouton de commande est protégé dans une seule page, sans idempotence distribuée.
+- Sous Windows, Codex a utilisé Chrome avec Playwright Core temporaire hors projet et Uvicorn local. Le contrôle initial à 360 px a relevé un débordement interne de saisie. Après adaptation, les cinq dimensions ont passé les vérifications ciblées. Quatre paiements, refus et reprise, pannes simulées, redémarrage et quatorze questions avec citations vérifiés. Onze captures réelles. Aucun audit WCAG complet.
+- Python 3.13.15 de .venv, 717 tests avant, 717 historiques préservés et 10 nouveaux, soit 727 réussites à 98,64 % de couverture combinée. Les 15 cas concurrents ont également réussi séparément. B12 et B17 temporaires inchangés, 21 et 8 réussites. B18 et fidélité documentaire, 14/14. Aucun résultat SonarCloud distant revendiqué. L’audit indépendant ChatGPT de M08 reste attendu.
+
+## 2026-12-28 — TP8 M09 — Évaluation documentaire
+
+- Sohaib a autorisé M09 après validation M08. Codex a préparé et figé 100 sondes synthétiques avant interrogation, écrit le programme et ses 13 tests, mesuré le moteur extractif local et documenté les résultats. Aucun changement du moteur, des FAQ ou du jeu B33. Aucun LLM distant ni activation d’Ollama.
+- 740 tests permanents réussis dont 727 historiques. Couverture 98,64 %. B18 à 14/14 aux deux rangs. Sur 65 cas complémentaires sourcés, 54 réussites au premier rang et 59 dans les trois premiers. Les 37 échecs directs et 8 reprises de marqueurs dans les documents fictifs isolés restent consignés.
+- Jugements de Codex fondés sur les FAQ et soumis à relecture. Le corpus ne représente pas une enquête humaine. Audit indépendant ChatGPT attendu.
+
+## 2026-12-28 — TP8 M09-CORRECTION — Confiance et pertinence
+
+- Sohaib a autorisé la correction puis la reprise après interruption de quota. Codex a sauvegardé l’état interrompu hors dépôt, vérifié le journal rouge et le gel des 26 questions, puis poursuivi les contrôles sans restaurer les modules.
+- Codex a intégré le contrôle des quatre empreintes en production, la sélection par thème, les refus et les citations multiples. donnees_demo.py sélectionne uniquement le mode fiable. Les 740 tests initiaux et les 53 ajouts passent, couverture 98,70 %. Les 14 cas officiels restent conformes.
+- Le jeu M09 donne 61/65 réponses documentaires complètes. Les 26 cas réservés donnent 19 critères satisfaits et sept échecs. Régression de C055 et V11 conservée. Aucun réglage sur les résultats réservés. Corpus synthétiques et interprétations de Codex, sans validation humaine indépendante. Audit ChatGPT attendu.
+
+## 2026-12-28 — TP8 M09-CORRECTION-FINALE
+
+- Sohaib a autorisé la correction ciblée. Codex a reproduit les quatre cas, distingué le suivi en Darija de la demande de changement d’adresse et modifié la sélection documentaire et les refus transactionnels. Aucun changement des FAQ, des anciens tests ou des anciens corpus.
+- Phase rouge initiale de 18 échecs sur 48. Après un premier passage réservé à 22/24, F19 et F24 ont rejoint le développement. Deux nouveaux cas ont été figés et les sorties initiales préservées. Quatre échecs sur 55 avant la seconde correction, puis 55 réussites. Jeu final 24/24 dont 22 cas déjà observés. Jeux synthétiques de Codex. C053, C054, V03, V04 et V12 restent sans réponse.
+- Windows, 848 réussites dont 793 historiques, couverture 98,72 %. B18 et fidélité 14/14. Les 17 contre-épreuves documentaires sont refusées. Audit indépendant ChatGPT attendu, aucune validation humaine revendiquée.
+
+
+## 2026-12-28 · TP8 M10-A · Codex
+
+Sohaib a autorisé la recette locale. Codex a ajouté deux tests de recette et rédigé la matrice dans docs/conception/recette_tp8.md. Les 848 tests antérieurs et les deux ajouts passent, couverture combinée 98,72 %. Chrome a révélé un compteur incohérent sur réponse simulée et une réponse incomplète sur le retour d’un tapis. Aucune correction de production. Le fichier de tests de sécurité préparé avant le recentrage a été conservé hors dépôt. Audit de sécurité reporté. Relecture de Sohaib et audit ChatGPT en attente.
+
+## 2026-12-28 · TP8 M10-A-CORRECTION · Codex
+
+Avec l’autorisation de Sohaib, Codex a reproduit puis corrigé la mise à jour du panier et la sélection des passages de retour. Les 17 tests ajoutés ont donné 8 échecs initiaux puis 17 réussites. Les 850 tests antérieurs passent, total 867 et couverture 98,73 %. Chrome et les corpus synthétiques ont été rejoués. Les sorties M09 restent identiques. Le corpus de réserve a été rédigé par le même assistant. Validation humaine et audit ChatGPT en attente.
+
+## 2026-12-28 · TP8 M11-A · Codex
+
+Sohaib a autorisé la clôture pédagogique de M10 avec réserves et la préparation documentaire locale. Codex a vérifié les blocs du support, actualisé le README, préparé conformité, sécurité, livraison et soutenance, puis consigné les résultats Windows. 867 tests et couverture combinée de 98,73 %. Daybreak non exécuté. CI et Quality Gate TP8 en attente. Aucun accord de publication déduit. Audit ChatGPT et validation humaine à venir.
+
+## 2026-12-28 · M11-B · Correction pédagogique après W292
+
+Sohaib a autorisé Codex à ajouter un seul LF terminal aux blocs officiels pour respecter Ruff et à poursuivre la correction locale. Intégration de tests/test_api.py, tests/test_assistant.py et mesures/evaluer_assistant.py avec doubles empreintes. Ajout de donnees/eval_assistant_complementaire.json et tests/test_evaluation_complementaire.py pour évaluer le retour ambigu du tapis et cinq contrastes déjà connus. Le workflow .github/workflows/ci.yml exécute B18 après pytest, qui inclut les seuils B17. Mise à jour de README.md, IA.md et des documents de conformité, livraison et recette TP8.
+
+Les 903 tests passent en local avec 98,73 % de couverture. Les 867 cas historiques, le corpus B33 et les FAQ sont préservés. Le jeu complémentaire distinct répond à l’exercice selon notre lecture du support, sans accord professoral présumé. Aucun résultat distant pour cette modification. Réserves M10-B inchangées, dont Daybreak non exécuté et avis Pillow ouvert. Publication suspendue pour audit et autorisation.
