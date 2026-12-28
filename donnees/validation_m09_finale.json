@@ -1,0 +1,170 @@
+[
+  {
+    "id": "F01",
+    "question": "Quel est l’horaire exact de livraison de ma commande ?",
+    "sources": [],
+    "attendu": "abstention"
+  },
+  {
+    "id": "F02",
+    "question": "Le transporteur arrivera-t-il chez moi ce soir ?",
+    "sources": [],
+    "attendu": "abstention"
+  },
+  {
+    "id": "F03",
+    "question": "Pouvez-vous vérifier si mon remboursement a été envoyé ?",
+    "sources": [],
+    "attendu": "abstention"
+  },
+  {
+    "id": "F04",
+    "question": "Ma carte a-t-elle reçu le remboursement de mon retour ?",
+    "sources": [],
+    "attendu": "abstention"
+  },
+  {
+    "id": "F05",
+    "question": "Le paiement de ma commande est-il accepté ?",
+    "sources": [],
+    "attendu": "abstention"
+  },
+  {
+    "id": "F06",
+    "question": "À quelle date mon colis sera-t-il déposé ?",
+    "sources": [],
+    "attendu": "abstention"
+  },
+  {
+    "id": "F07",
+    "question": "Après un retour, en combien de jours remboursez-vous normalement ?",
+    "sources": [
+      "retours.md › Remboursement"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F08",
+    "question": "Si je règle à la livraison, par quel moyen serai-je remboursé ?",
+    "sources": [
+      "retours.md › Remboursement"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F09",
+    "question": "Quel temps faut-il prévoir pour la livraison des articles disponibles ?",
+    "sources": [
+      "livraison.md › Délais de livraison"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F10",
+    "question": "Expédition du stock : sous combien d’heures ?",
+    "sources": [
+      "livraison.md › Délais de livraison"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F11",
+    "question": "Où retrouver le numéro de suivi du paquet ?",
+    "sources": [
+      "livraison.md › Suivi du colis"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F12",
+    "question": "Comment localiser une commande après son expédition ?",
+    "sources": [
+      "livraison.md › Suivi du colis"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F13",
+    "question": "La plateforme décide-t-elle des prix ou les artisans les fixent-ils ?",
+    "sources": [
+      "cooperatives.md › Commerce équitable"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F14",
+    "question": "Que touche la coopérative après déduction de la commission ?",
+    "sources": [
+      "cooperatives.md › Commerce équitable"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F15",
+    "question": "Qui détermine le tarif de vente des créations ?",
+    "sources": [
+      "cooperatives.md › Commerce équitable"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F16",
+    "question": "Quel est le principe du commerce équitable sur la boutique ?",
+    "sources": [
+      "cooperatives.md › Commerce équitable"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F17",
+    "question": "Kifach ntbe3 l colis dyali ?",
+    "sources": [
+      "livraison.md › Suivi du colis"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F18",
+    "question": "Ch7al dyal lweqt bach ywsel commande ?",
+    "sources": [
+      "livraison.md › Délais de livraison"
+    ],
+    "attendu": "extrait"
+  },
+  {
+    "id": "F20",
+    "question": "متى يصل السائق إلى بيتي؟",
+    "sources": [],
+    "attendu": "abstention"
+  },
+  {
+    "id": "F21",
+    "question": "واش نقدر نغير adresse dyal livraison ?",
+    "sources": [],
+    "attendu": "abstention"
+  },
+  {
+    "id": "F22",
+    "question": "Je ne veux pas la politique de remboursement, mon virement est-il parti ?",
+    "sources": [],
+    "attendu": "abstention"
+  },
+  {
+    "id": "F23",
+    "question": "Que coûte une assurance transport contre le vol ?",
+    "sources": [],
+    "attendu": "abstention"
+  },
+  {
+    "id": "F25",
+    "question": "Wach l virement dyali wsel daba ?",
+    "sources": [],
+    "attendu": "abstention"
+  },
+  {
+    "id": "F26",
+    "question": "Les familles nombreuses ont-elles droit à un tarif préférentiel ?",
+    "sources": [],
+    "attendu": "abstention"
+  }
+]
